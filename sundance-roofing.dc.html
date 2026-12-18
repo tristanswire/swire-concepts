@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sundance Roofing Co., concept homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.85}
+input[type=range]{width:100%}
+</style>
+</helmet>
+<div style="background: {{t.bg}}; color: {{t.ink}}; font-family: 'Public Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<div style="background: {{t.accent}}; color: {{t.onAccent}}; font-size: 13px; font-weight: 600; text-align: center; padding: 8px 16px">Concept site by Swire Studio. Sundance Roofing Co. is a fictional company.</div>
+
+<div style="background: {{t.dark}}; color: {{t.darkText}}">
+<nav style="max-width: 1240px; margin: 0 auto; padding: 22px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+<a href="#top" style="text-decoration: none; display: flex; align-items: center; gap: 10px; font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 800; font-size: 26px; letter-spacing: 0.01em; text-transform: uppercase">
+<svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="15" r="6" fill="{{t.accent}}"></circle><path d="M13 2v4M3.5 6.5l2.8 2.8M22.5 6.5l-2.8 2.8M1 15h4M21 15h4" stroke="{{t.accent}}" stroke-width="2.2" stroke-linecap="round"></path><path d="M1 22h24" stroke="{{t.darkText}}" stroke-width="2.2" stroke-linecap="round"></path></svg>
+Sundance Roofing Co.</a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="#storm" style="text-decoration: none">Storm help</a>
+<a href="#estimate" style="text-decoration: none">Estimate</a>
+<a href="#insurance" style="text-decoration: none">Insurance</a>
+<a href="#materials" style="text-decoration: none">Materials</a>
+<a href="tel:8175550142" style="text-decoration: none; font-weight: 600">(817) 555-0142</a>
+<a href="#book" style="text-decoration: none; background: {{t.accent}}; color: {{t.onAccent}}; font-weight: 600; padding: 12px 20px; border-radius: 4px">Book free inspection</a>
+</div>
+</nav>
+
+<header id="top" style="max-width: 1240px; margin: 0 auto; padding: 56px 40px 96px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
+<div style="flex: 999 1 520px; min-width: 0">
+<p style="margin: 0 0 28px; display: inline-flex; align-items: center; gap: 10px; border: 1px solid {{t.darkLine}}; border-radius: 999px; padding: 8px 16px; font-size: 14px; font-weight: 500; color: {{t.darkMuted}}"><span style="width: 8px; height: 8px; border-radius: 50%; background: {{t.accent}}; display: inline-block"></span>Storm response: inspections open this week</p>
+<h1 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(60px, 8vw, 112px); line-height: 0.9; text-transform: uppercase; letter-spacing: -0.01em">Hail hit last night? <span style="color: {{t.accentOnDark}}">Start here.</span></h1>
+<p style="margin: 32px 0 0; max-width: 540px; font-size: 20px; color: {{t.darkMuted}}">Free roof inspections across Fort Worth, usually within 48 hours. We document the damage, meet your adjuster, and handle the repair start to finish.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px">
+<a href="#book" style="text-decoration: none; background: {{t.accent}}; color: {{t.onAccent}}; font-weight: 600; padding: 18px 28px; border-radius: 4px; font-size: 17px">Book a free inspection</a>
+<a href="#estimate" style="text-decoration: none; border: 1.5px solid {{t.darkText}}; color: {{t.darkText}}; font-weight: 600; padding: 16.5px 26px; border-radius: 4px; font-size: 17px">Get an instant estimate</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 40px; font-size: 14px; color: {{t.darkMuted}}">
+<span>Class 4 impact-resistant installs</span><span>Written workmanship warranty</span><span>Local crews, no subcontractor hand-offs</span>
+</div>
+</div>
+<div data-picture-slot style="flex: 1 1 380px; aspect-ratio: 4 / 5; background: {{t.slotDark}}; border-radius: 6px; display: flex; align-items: center; justify-content: center; color: {{t.darkMuted}}; font-size: 14px">Photo: roofer inspecting shingles</div>
+</header>
+</div>
+
+<section id="storm" style="max-width: 1240px; margin: 0 auto; padding: 112px 40px 40px; box-sizing: border-box">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: {{t.accentText}}">Storm checklist</p>
+<h2 style="margin: 0 0 48px; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(44px, 5vw, 64px); line-height: 0.95; text-transform: uppercase; max-width: 760px">The first 48 hours after hail</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<div style="background: {{t.card}}; border: 1px solid {{t.line}}; border-radius: 6px; padding: 28px"><p style="margin: 0 0 16px; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 40px; color: {{t.accentText}}; line-height: 1">01</p><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600">Stay off the roof</h3><p style="margin: 0; color: {{t.muted}}; font-size: 16px">Wet, dented shingles are slick. Take photos from the ground instead.</p></div>
+<div style="background: {{t.card}}; border: 1px solid {{t.line}}; border-radius: 6px; padding: 28px"><p style="margin: 0 0 16px; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 40px; color: {{t.accentText}}; line-height: 1">02</p><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600">Check the easy tells</h3><p style="margin: 0; color: {{t.muted}}; font-size: 16px">Dents in gutters, vents and the AC unit usually mean the roof took hits too.</p></div>
+<div style="background: {{t.card}}; border: 1px solid {{t.line}}; border-radius: 6px; padding: 28px"><p style="margin: 0 0 16px; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 40px; color: {{t.accentText}}; line-height: 1">03</p><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600">Book an inspection first</h3><p style="margin: 0; color: {{t.muted}}; font-size: 16px">Know what's damaged before you call insurance, so your claim starts with facts.</p></div>
+<div style="background: {{t.card}}; border: 1px solid {{t.line}}; border-radius: 6px; padding: 28px"><p style="margin: 0 0 16px; font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 40px; color: {{t.accentText}}; line-height: 1">04</p><h3 style="margin: 0 0 8px; font-size: 19px; font-weight: 600">Watch for storm chasers</h3><p style="margin: 0; color: {{t.muted}}; font-size: 16px">Out-of-town crews knock fast and leave faster. Hire someone you can call next year.</p></div>
+</div>
+</section>
+
+<section id="estimate" style="max-width: 1240px; margin: 0 auto; padding: 88px 40px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; border-radius: 8px; overflow: hidden; border: 1px solid {{t.line}}">
+<div style="flex: 999 1 520px; min-width: 0; background: {{t.card}}; padding: 48px; box-sizing: border-box">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: {{t.accentText}}">Instant estimate</p>
+<h2 style="margin: 0 0 32px; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: 48px; line-height: 0.95; text-transform: uppercase">What will a new roof cost?</h2>
+<label for="sqft" style="display: flex; justify-content: space-between; font-weight: 600; font-size: 16px"><span>Home size</span><span>{{sqftLabel}} sq ft</span></label>
+<input id="sqft" type="range" min="1000" max="5000" step="100" value="{{sqft}}" onChange="{{setSqft}}" style="margin: 14px 0 32px; accent-color: {{t.accentText}}">
+<p style="margin: 0 0 12px; font-weight: 600; font-size: 16px">Stories</p>
+<div style="display: flex; gap: 10px; margin-bottom: 32px">
+<sc-for list="{{storyOptions}}" as="s" hint-placeholder-count="2">
+<button type="button" onClick="{{s.pick}}" style="flex: 1; min-height: 48px; border-radius: 4px; font: inherit; font-weight: 600; cursor: pointer; border: 1.5px solid {{s.border}}; background: {{s.bg}}; color: {{s.fg}}">{{s.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 0 0 12px; font-weight: 600; font-size: 16px">Material</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
+<sc-for list="{{materials}}" as="m" hint-placeholder-count="3">
+<button type="button" onClick="{{m.pick}}" style="text-align: left; min-height: 72px; padding: 14px 16px; border-radius: 4px; font: inherit; cursor: pointer; border: 1.5px solid {{m.border}}; background: {{m.bg}}; color: {{m.fg}}"><span style="display: block; font-weight: 600; font-size: 15px">{{m.label}}</span><span style="display: block; font-size: 13px; opacity: 0.8">{{m.note}}</span></button>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 340px; background: {{t.dark}}; color: {{t.darkText}}; padding: 48px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 32px">
+<div>
+<p style="margin: 0 0 8px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: {{t.accentOnDark}}">Estimated range</p>
+<p style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 80%; font-weight: 800; font-size: 52px; line-height: 1.05">{{low}}<br>to {{high}}</p>
+<p style="margin: 20px 0 0; font-size: 15px; color: {{t.darkMuted}}">About {{roofLabel}} sq ft of roof. Includes tear-off, underlayment, flashing and cleanup. Your exact price comes after a free inspection.</p>
+</div>
+<a href="#book" style="text-decoration: none; background: {{t.accent}}; color: {{t.onAccent}}; font-weight: 600; padding: 18px 24px; border-radius: 4px; text-align: center">Lock in a free inspection</a>
+</div>
+</div>
+</section>
+
+<section id="insurance" style="max-width: 1240px; margin: 0 auto; padding: 112px 40px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; gap: 48px 80px">
+<div style="flex: 1 1 380px">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: {{t.accentText}}">Insurance claims</p>
+<h2 style="margin: 0 0 20px; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(44px, 5vw, 64px); line-height: 0.95; text-transform: uppercase">We meet your adjuster on the roof.</h2>
+<p style="margin: 0; color: {{t.muted}}; max-width: 440px">Claims go smoother when the person who found the damage is standing there to show it. We document everything and walk your adjuster through it.</p>
+</div>
+<ol style="flex: 2 1 520px; list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column">
+<li style="display: flex; gap: 24px; padding: 24px 0; border-top: 2px solid {{t.ink}}"><span style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 22px; min-width: 40px">1</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 600">Free inspection and photo report</h3><p style="margin: 0; color: {{t.muted}}; font-size: 16px">Every hit marked and photographed, in a report you can send straight to your insurer.</p></div></li>
+<li style="display: flex; gap: 24px; padding: 24px 0; border-top: 1px solid {{t.line2}}"><span style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 22px; min-width: 40px">2</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 600">Adjuster meeting</h3><p style="margin: 0; color: {{t.muted}}; font-size: 16px">We're on site when your adjuster comes out, so nothing gets missed.</p></div></li>
+<li style="display: flex; gap: 24px; padding: 24px 0; border-top: 1px solid {{t.line2}}; border-bottom: 1px solid {{t.line2}}"><span style="font-family: 'Archivo', sans-serif; font-weight: 800; font-size: 22px; min-width: 40px">3</span><div><h3 style="margin: 0 0 4px; font-size: 19px; font-weight: 600">Repair or replace, one crew</h3><p style="margin: 0; color: {{t.muted}}; font-size: 16px">You pay your deductible, we handle the rest, with the same crew from inspection to cleanup.</p></div></li>
+</ol>
+</div>
+</section>
+
+<section id="materials" style="max-width: 1240px; margin: 0 auto; padding: 112px 40px 40px; box-sizing: border-box">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: {{t.accentText}}">Materials</p>
+<h2 style="margin: 0 0 48px; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(44px, 5vw, 64px); line-height: 0.95; text-transform: uppercase">Pick a roof for Texas weather</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px">
+<div style="background: {{t.card}}; border: 1px solid {{t.line}}; border-radius: 6px; overflow: hidden"><div data-picture-slot style="aspect-ratio: 16 / 10; background: {{t.slotLight}}; display: flex; align-items: center; justify-content: center; color: {{t.muted}}; font-size: 14px">Architectural shingles</div><div style="padding: 24px"><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 600">Architectural shingle</h3><p style="margin: 0; color: {{t.muted}}; font-size: 16px">The dependable standard. Good looks, good value, typically 15 to 20 years.</p></div></div>
+<div style="background: {{t.dark}}; color: {{t.darkText}}; border-radius: 6px; overflow: hidden"><div data-picture-slot style="aspect-ratio: 16 / 10; background: {{t.slotDark}}; display: flex; align-items: center; justify-content: center; color: {{t.darkMuted}}; font-size: 14px">Impact-resistant shingles</div><div style="padding: 24px"><p style="margin: 0 0 8px; font-size: 12px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: {{t.accentOnDark}}">Most chosen after hail</p><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 600">Class 4 impact-resistant</h3><p style="margin: 0; color: {{t.darkMuted}}; font-size: 16px">Rated to take hail impact. Ask your insurer whether it lowers your premium.</p></div></div>
+<div style="background: {{t.card}}; border: 1px solid {{t.line}}; border-radius: 6px; overflow: hidden"><div data-picture-slot style="aspect-ratio: 16 / 10; background: {{t.slotLight}}; display: flex; align-items: center; justify-content: center; color: {{t.muted}}; font-size: 14px">Standing seam metal roof</div><div style="padding: 24px"><h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 600">Standing seam metal</h3><p style="margin: 0; color: {{t.muted}}; font-size: 16px">The long game. Typically 40 to 60 years, and cooler in August.</p></div></div>
+</div>
+</section>
+
+<section style="max-width: 1240px; margin: 0 auto; padding: 112px 40px 112px; box-sizing: border-box">
+<p style="margin: 0 0 12px; font-size: 14px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: {{t.accentText}}">Service area</p>
+<h2 style="margin: 0 0 32px; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(40px, 4.5vw, 56px); line-height: 0.95; text-transform: uppercase">Fort Worth and the west side</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{areas}}" as="a" hint-placeholder-count="8">
+<span style="border: 1.5px solid {{t.ink}}; border-radius: 999px; padding: 10px 20px; font-weight: 500">{{a}}</span>
+</sc-for>
+</div>
+</section>
+
+<section id="book" style="background: {{t.dark}}; color: {{t.darkText}}; padding: 104px 40px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-end; justify-content: space-between">
+<h2 style="margin: 0; font-family: 'Archivo', sans-serif; font-stretch: 75%; font-weight: 800; font-size: clamp(52px, 7vw, 96px); line-height: 0.9; text-transform: uppercase; max-width: 780px">Get your roof checked <span style="color: {{t.accentOnDark}}">before the next storm.</span></h2>
+<div style="display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<a href="#book" style="text-decoration: none; background: {{t.accent}}; color: {{t.onAccent}}; font-weight: 600; padding: 18px 28px; border-radius: 4px">Book a free inspection</a>
+<a href="tel:8175550142" style="text-decoration: none; font-weight: 600">Or call (817) 555-0142</a>
+</div>
+</div>
+</section>
+
+<footer style="background: {{t.footer}}; color: {{t.darkMuted}}; padding: 28px 40px; font-size: 14px">
+<div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between">
+<span>Sundance Roofing Co. is a fictional company. Concept site designed and built by Swire Studio.</span>
+<a href="https://swirestudio.com" style="color: {{t.darkText}}">swirestudio.com</a>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palette":{"editor":"enum","options":["Storm Amber","Navy &amp; Safety Orange","Texas Red &amp; Cream","Slate &amp; Sky"],"default":"Storm Amber"},"$preview":{"width":1440,"height":4340}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { sqft: 2200, stories: 1, material: 'class4' };
+  }
+  renderVals() {
+    const palettes = {
+      'Storm Amber': { bg: '#F5F4F0', ink: '#14171A', muted: '#4F545A', card: '#FFFFFF', line: '#DDDAD2', line2: '#CFCBC1', slotLight: '#E7E4DC', dark: '#14171A', darkText: '#F5F4F0', darkMuted: '#C9CDD2', darkLine: '#3A4048', slotDark: '#262B31', footer: '#0E1013', accent: '#F2B33D', onAccent: '#14171A', accentOnDark: '#F2B33D', accentText: '#7A5200' },
+      'Navy & Safety Orange': { bg: '#F4F5F7', ink: '#0F2235', muted: '#4A5563', card: '#FFFFFF', line: '#D8DDE3', line2: '#C9D0D8', slotLight: '#E3E7EC', dark: '#0F2235', darkText: '#F4F5F7', darkMuted: '#C3CCD6', darkLine: '#2A3D52', slotDark: '#1C3149', footer: '#0A1826', accent: '#FF7A1A', onAccent: '#0F2235', accentOnDark: '#FF8F3D', accentText: '#B34700' },
+      'Texas Red & Cream': { bg: '#F6F1E9', ink: '#2A1714', muted: '#5A4D44', card: '#FFFDF9', line: '#E2D8C9', line2: '#D6C9B6', slotLight: '#EBE2D4', dark: '#2A1714', darkText: '#F6F1E9', darkMuted: '#D9C9BF', darkLine: '#4A302B', slotDark: '#3A2420', footer: '#1E100E', accent: '#C8102E', onAccent: '#FFFFFF', accentOnDark: '#FF6B6B', accentText: '#A30D25' },
+      'Slate & Sky': { bg: '#F8FAFC', ink: '#0F172A', muted: '#475569', card: '#FFFFFF', line: '#E2E8F0', line2: '#CBD5E1', slotLight: '#E9EEF4', dark: '#1E293B', darkText: '#F8FAFC', darkMuted: '#CBD5E1', darkLine: '#334155', slotDark: '#2C3A50', footer: '#0F172A', accent: '#38BDF8', onAccent: '#0B1220', accentOnDark: '#38BDF8', accentText: '#0369A1' }
+    };
+    const t = palettes[this.props.palette] || palettes['Storm Amber'];
+    const { sqft, stories, material } = this.state;
+    const rates = { shingle: [4.5, 6.5], class4: [6, 8.5], metal: [11, 15] };
+    const roof = Math.round((sqft / stories) * 1.25);
+    const r = rates[material];
+    const fmt = (n) => '$' + (Math.round(n / 100) * 100).toLocaleString('en-US');
+    const on = { border: t.dark, bg: t.dark, fg: t.darkText };
+    const off = { border: t.line2, bg: t.card, fg: t.ink };
+    const mats = [
+      { id: 'shingle', label: 'Architectural', note: 'Best value' },
+      { id: 'class4', label: 'Class 4 impact', note: 'Built for hail' },
+      { id: 'metal', label: 'Standing seam', note: 'Longest life' }
+    ];
+    return {
+      t,
+      sqft,
+      sqftLabel: sqft.toLocaleString('en-US'),
+      roofLabel: roof.toLocaleString('en-US'),
+      low: fmt(roof * r[0]),
+      high: fmt(roof * r[1]),
+      setSqft: (e) => this.setState({ sqft: Number(e.target.value) }),
+      storyOptions: [1, 2].map((n) => ({ label: n === 1 ? '1 story' : '2 story', pick: () => this.setState({ stories: n }), ...(stories === n ? on : off) })),
+      materials: mats.map((m) => ({ ...m, pick: () => this.setState({ material: m.id }), ...(material === m.id ? on : off) })),
+      areas: ['Fort Worth', 'Aledo', 'Benbrook', 'Weatherford', 'Willow Park', 'Burleson', 'Crowley', 'Keller']
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Low Water Coffee Roasters, concept homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=DM+Sans:wght@400;500;600&display=swap">
+<style>
+body{margin:0}
+a{color:inherit}a:hover{opacity:.8}
+</style>
+</helmet>
+<div style="background: {{t.bg}}; color: {{t.ink}}; font-family: 'DM Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.55">
+
+<div style="background: {{t.dark}}; color: {{t.darkText}}; font-size: 13px; text-align: center; padding: 8px 16px">Concept site by Swire Studio. Low Water Coffee Roasters is a fictional company.</div>
+
+<nav style="max-width: 1280px; margin: 0 auto; padding: 24px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: center; justify-content: space-between">
+<a href="#top" style="text-decoration: none; line-height: 0.9"><span style="display: block; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 30px; letter-spacing: -0.03em">Low Water</span><span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: {{t.primary}}; margin-top: 4px">Coffee Roasters</span></a>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; align-items: center; font-size: 15px; font-weight: 500">
+<a href="#shop" style="text-decoration: none">Shop</a>
+<a href="#subscribe" style="text-decoration: none">Subscribe</a>
+<a href="#cafe" style="text-decoration: none">Café</a>
+<a href="#story" style="text-decoration: none">Our story</a>
+<a href="#shop" style="text-decoration: none; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid {{t.ink}}; border-radius: 999px; padding: 10px 18px; font-weight: 600">
+<svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 5h11l-1 9h-9z M5.5 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="{{t.ink}}" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+Bag <span style="display: inline-flex; align-items: center; justify-content: center; min-width: 22px; height: 22px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: {{t.ink}}; color: {{t.bg}}; font-size: 12px">{{cart}}</span></a>
+</div>
+</nav>
+
+<header id="top" style="max-width: 1280px; margin: 0 auto; padding: 32px 40px 72px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px; align-items: stretch">
+<div style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; justify-content: space-between; gap: 40px">
+<h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(64px, 9vw, 136px); line-height: 0.88; letter-spacing: -0.045em">Roasted where the river <span style="color: {{t.primary}}">runs low.</span></h1>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 40px; align-items: flex-end; justify-content: space-between">
+<p style="margin: 0; max-width: 400px; font-size: 19px; color: {{t.muted}}">Small-batch coffee roasted every Tuesday in Fort Worth. Shipped Wednesday, or picked up at the café.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#shop" style="text-decoration: none; background: {{t.ink}}; color: {{t.bg}}; font-weight: 600; padding: 16px 26px; border-radius: 999px">Shop coffee</a>
+<a href="#subscribe" style="text-decoration: none; background: {{t.cta}}; color: {{t.onCta}}; font-weight: 600; padding: 16px 26px; border-radius: 999px">Start a subscription</a>
+</div>
+</div>
+</div>
+<div data-picture-slot style="flex: 1 1 400px; aspect-ratio: 4 / 5; background: {{t.slot}}; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: {{t.slotText}}; font-size: 14px">Photo: pour-over on a riverside rock</div>
+</header>
+
+<div style="background: {{t.primary}}; color: {{t.onPrimary}}; padding: 18px 40px">
+<div style="max-width: 1280px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 8px 40px; justify-content: space-between; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 20px">
+<span>Roasted Tuesdays</span><span>Shipped Wednesdays</span><span>Free local pickup</span><span>Free shipping on subscriptions</span>
+</div>
+</div>
+
+<section id="shop" style="max-width: 1280px; margin: 0 auto; padding: 112px 40px 40px; box-sizing: border-box">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 48px">
+<h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(48px, 6vw, 80px); line-height: 0.9; letter-spacing: -0.04em">On the roaster<br>this week</h2>
+<a href="#shop" style="font-weight: 600">Shop all coffee</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px">
+<sc-for list="{{products}}" as="p" hint-placeholder-count="3">
+<article style="display: flex; flex-direction: column; gap: 18px">
+<div style="aspect-ratio: 4 / 5; background: {{p.tint}}; border-radius: 4px; display: flex; align-items: flex-end; padding: 28px; box-sizing: border-box">
+<div style="background: {{t.label}}; color: {{t.labelInk}}; border-radius: 4px; padding: 22px 20px; width: 100%; box-sizing: border-box">
+<p style="margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: {{t.labelAccent}}">Low Water · {{p.kind}}</p>
+<p style="margin: 6px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 0.95; letter-spacing: -0.03em">{{p.name}}</p>
+<p style="margin: 10px 0 0; font-size: 13px; opacity: 0.8">{{p.origin}}</p>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; align-items: baseline">
+<h3 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 26px; letter-spacing: -0.02em">{{p.name}}</h3>
+<span style="font-weight: 600">{{p.priceLabel}}</span>
+</div>
+<p style="margin: -10px 0 0; color: {{t.muted}}; font-size: 16px">{{p.notes}}</p>
+<button type="button" onClick="{{p.add}}" style="min-height: 48px; border-radius: 999px; border: 1.5px solid {{t.ink}}; background: transparent; color: {{t.ink}}; font: inherit; font-weight: 600; cursor: pointer">Add to bag</button>
+</article>
+</sc-for>
+</div>
+</section>
+
+<section id="subscribe" style="max-width: 1280px; margin: 0 auto; padding: 112px 40px 40px; box-sizing: border-box">
+<div style="background: {{t.dark}}; color: {{t.darkText}}; border-radius: 6px; padding: 56px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px">
+<div style="flex: 999 1 520px; min-width: 0">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: {{t.primaryOnDark}}">Subscriptions</p>
+<h2 style="margin: 0 0 36px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 5vw, 64px); line-height: 0.92; letter-spacing: -0.04em">Never run out.<br>Save 10% every bag.</h2>
+<p style="margin: 0 0 12px; font-weight: 600; font-size: 15px">Coffee</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px">
+<sc-for list="{{subCoffees}}" as="o" hint-placeholder-count="3">
+<button type="button" onClick="{{o.pick}}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 0 0 12px; font-weight: 600; font-size: 15px">Bag size</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px">
+<sc-for list="{{subSizes}}" as="o" hint-placeholder-count="2">
+<button type="button" onClick="{{o.pick}}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+<p style="margin: 0 0 12px; font-weight: 600; font-size: 15px">How often</p>
+<div style="display: flex; flex-wrap: wrap; gap: 10px">
+<sc-for list="{{subFreqs}}" as="o" hint-placeholder-count="2">
+<button type="button" onClick="{{o.pick}}" style="min-height: 48px; padding: 0 22px; border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; border: 1.5px solid {{o.border}}; background: {{o.bg}}; color: {{o.fg}}">{{o.label}}</button>
+</sc-for>
+</div>
+</div>
+<div style="flex: 1 1 300px; background: {{t.bg}}; color: {{t.ink}}; border-radius: 4px; padding: 36px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+<div>
+<p style="margin: 0; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: {{t.primary}}">Your subscription</p>
+<p style="margin: 14px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; line-height: 1; letter-spacing: -0.03em">{{subName}}</p>
+<p style="margin: 8px 0 0; color: {{t.muted}}">{{subSizeLabel}}, {{subFreqLabel}}</p>
+<p style="margin: 28px 0 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 56px; line-height: 1; letter-spacing: -0.03em">{{subPrice}}</p>
+<p style="margin: 6px 0 0; color: {{t.muted}}; font-size: 15px">per delivery, free shipping. <s>{{subFull}}</s></p>
+</div>
+<a href="#subscribe" style="text-decoration: none; background: {{t.cta}}; color: {{t.onCta}}; font-weight: 600; padding: 16px 24px; border-radius: 999px; text-align: center">Start subscription</a>
+</div>
+</div>
+</section>
+
+<section id="cafe" style="max-width: 1280px; margin: 0 auto; padding: 112px 40px 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 48px 64px; align-items: center">
+<div data-picture-slot style="flex: 1 1 460px; aspect-ratio: 5 / 4; background: {{t.slot}}; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: {{t.slotText}}; font-size: 14px">Photo: café counter and roaster</div>
+<div style="flex: 1 1 420px">
+<p style="margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: {{t.primary}}">The café</p>
+<h2 style="margin: 0 0 20px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: clamp(44px, 5vw, 64px); line-height: 0.92; letter-spacing: -0.04em">Come watch us roast.</h2>
+<p style="margin: 0 0 28px; color: {{t.muted}}; max-width: 460px">Our roaster sits behind the counter on the Near Southside. Tuesday mornings smell the best.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 28px 48px; margin-bottom: 28px">
+<div><p style="margin: 0 0 6px; font-weight: 600">Hours</p><p style="margin: 0; color: {{t.muted}}; font-size: 16px">Mon to Fri, 6:30 am to 3 pm<br>Sat and Sun, 7:30 am to 3 pm</p></div>
+<div><p style="margin: 0 0 6px; font-weight: 600">Find us</p><p style="margin: 0; color: {{t.muted}}; font-size: 16px">Near Southside<br>Fort Worth, Texas</p></div>
+</div>
+<div style="border-top: 1.5px solid {{t.ink}}; font-size: 16px">
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid {{t.line}}"><span>Drip, today's roast</span><span>$3.50</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid {{t.line}}"><span>Cortado</span><span>$4.25</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid {{t.line}}"><span>Pour-over, any single origin</span><span>$5.00</span></div>
+<div style="display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid {{t.line}}"><span>Iced Crossing latte</span><span>$5.50</span></div>
+</div>
+</div>
+</section>
+
+<section id="story" style="max-width: 1280px; margin: 0 auto; padding: 120px 40px; box-sizing: border-box">
+<p style="margin: 0 0 24px; font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: {{t.primary}}">Why Low Water</p>
+<p style="margin: 0; max-width: 1040px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: clamp(32px, 3.6vw, 48px); line-height: 1.12; letter-spacing: -0.025em">The Trinity has low-water crossings, the spots where you can walk across when the river slows down. <span style="color: {{t.primary}}">That's how we think about coffee: slow down long enough to get across.</span></p>
+</section>
+
+<footer style="background: {{t.footer}}; color: {{t.darkText}}; padding: 72px 40px 32px">
+<div style="max-width: 1280px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; align-items: flex-end; padding-bottom: 48px; border-bottom: 1px solid {{t.darkLine}}">
+<div>
+<p style="margin: 0 0 16px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 40px; line-height: 0.95; letter-spacing: -0.03em">New roasts, first.</p>
+<form style="display: flex; flex-wrap: wrap; gap: 10px">
+<label for="email" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Email address</label>
+<input id="email" type="email" placeholder="you@email.com" style="min-height: 48px; min-width: 260px; padding: 0 18px; border-radius: 999px; border: 1.5px solid {{t.chipOff}}; background: transparent; color: {{t.darkText}}; font: inherit">
+<button type="button" style="min-height: 48px; padding: 0 24px; border-radius: 999px; border: none; background: {{t.darkText}}; color: {{t.footer}}; font: inherit; font-weight: 600; cursor: pointer">Sign up</button>
+</form>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 15px"><a href="#shop" style="text-decoration: none">Shop</a><a href="#subscribe" style="text-decoration: none">Subscribe</a><a href="#cafe" style="text-decoration: none">Café</a><a href="#story" style="text-decoration: none">Wholesale</a></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 24px; font-size: 14px; color: {{t.darkMuted}}">
+<span>Low Water Coffee Roasters is a fictional company. Concept site designed and built by Swire Studio.</span>
+<a href="https://swirestudio.com" style="color: {{t.darkText}}">swirestudio.com</a>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palette":{"editor":"enum","options":["River","Sage &amp; Clay","Midnight Roast","Bluebonnet"],"default":"Bluebonnet"},"$preview":{"width":1440,"height":4080}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { cart: 0, coffee: 'crossing', size: 'small', freq: 'two' };
+  }
+  renderVals() {
+    const palettes = {
+      'River': { bg: '#EEEBE4', ink: '#1C1A17', muted: '#4A463F', primary: '#1F5C7A', onPrimary: '#EEEBE4', primaryOnDark: '#8FC1DA', cta: '#B4471F', onCta: '#FFFFFF', slot: '#D9D4C9', slotText: '#5E594F', line: '#CFC9BC', dark: '#1C1A17', darkText: '#EEEBE4', darkMuted: '#ABA497', darkLine: '#3A3631', chipOff: '#6E685E', label: '#F7F5F0', labelInk: '#1C1A17', labelAccent: '#1F5C7A', footer: '#1C1A17', tints: ['#C9B89B', '#8FB4C4', '#B98A6E'] },
+      'Sage & Clay': { bg: '#F2EFE8', ink: '#22261F', muted: '#4F5449', primary: '#4E6B50', onPrimary: '#F2EFE8', primaryOnDark: '#B8CDB4', cta: '#A85A2A', onCta: '#FFFFFF', slot: '#DAD8CC', slotText: '#5A5D52', line: '#D2CEC0', dark: '#22261F', darkText: '#F2EFE8', darkMuted: '#B3B6A8', darkLine: '#3A3F36', chipOff: '#6E7366', label: '#FAF8F2', labelInk: '#22261F', labelAccent: '#4E6B50', footer: '#22261F', tints: ['#CDBF9F', '#A9BFA3', '#C08A63'] },
+      'Midnight Roast': { bg: '#15120F', ink: '#F1E9DD', muted: '#B9AE9F', primary: '#E0A458', onPrimary: '#15120F', primaryOnDark: '#E0A458', cta: '#E0A458', onCta: '#15120F', slot: '#2A241E', slotText: '#B9AE9F', line: '#3A332B', dark: '#241F1A', darkText: '#F1E9DD', darkMuted: '#B9AE9F', darkLine: '#3A332B', chipOff: '#6B6155', label: '#F1E9DD', labelInk: '#15120F', labelAccent: '#8A5A1E', footer: '#0D0B09', tints: ['#5C4632', '#3E5560', '#6B3F2E'] },
+      'Bluebonnet': { bg: '#F7F4EE', ink: '#1A1B2E', muted: '#4B4C63', primary: '#3D4FB8', onPrimary: '#FFFFFF', primaryOnDark: '#B7C0F2', cta: '#E8833A', onCta: '#1A1B2E', slot: '#E2DDD2', slotText: '#5A5B70', line: '#D8D2C6', dark: '#1A1B2E', darkText: '#F7F4EE', darkMuted: '#B4B5C8', darkLine: '#34364F', chipOff: '#6C6E88', label: '#FFFDF8', labelInk: '#1A1B2E', labelAccent: '#3D4FB8', footer: '#1A1B2E', tints: ['#E9D9B6', '#AEB8EE', '#F1B98A'] }
+    };
+    const t = palettes[this.props.palette] || palettes['River'];
+    const { cart, coffee, size, freq } = this.state;
+    const coffees = [
+      { id: 'crossing', name: 'Crossing', kind: 'House blend', origin: 'Colombia and Brazil', notes: 'Milk chocolate, toasted pecan, brown sugar', price: 18 },
+      { id: 'clearfork', name: 'Clear Fork', kind: 'Single origin', origin: 'Ethiopia, Guji', notes: 'Peach, jasmine, honey', price: 22 },
+      { id: 'slowwater', name: 'Slow Water', kind: 'Decaf', origin: 'Colombia, sugarcane process', notes: 'Cocoa, cherry, caramel', price: 19 }
+    ];
+    const on = { border: t.darkText, bg: t.darkText, fg: t.dark };
+    const off = { border: t.chipOff, bg: 'transparent', fg: t.darkText };
+    const sizes = [{ id: 'small', label: '12 oz', mult: 1 }, { id: 'large', label: '2 lb', mult: 2.4 }];
+    const freqs = [{ id: 'two', label: 'Every 2 weeks' }, { id: 'four', label: 'Every 4 weeks' }];
+    const c = coffees.find((x) => x.id === coffee);
+    const s = sizes.find((x) => x.id === size);
+    const f = freqs.find((x) => x.id === freq);
+    const full = c.price * s.mult;
+    const money = (n) => '$' + n.toFixed(2);
+    return {
+      t,
+      cart,
+      products: coffees.map((p, i) => ({ ...p, tint: t.tints[i], priceLabel: '$' + p.price + ' / 12 oz', add: () => this.setState({ cart: this.state.cart + 1 }) })),
+      subCoffees: coffees.map((x) => ({ label: x.name, pick: () => this.setState({ coffee: x.id }), ...(coffee === x.id ? on : off) })),
+      subSizes: sizes.map((x) => ({ label: x.label, pick: () => this.setState({ size: x.id }), ...(size === x.id ? on : off) })),
+      subFreqs: freqs.map((x) => ({ label: x.label, pick: () => this.setState({ freq: x.id }), ...(freq === x.id ? on : off) })),
+      subName: c.name,
+      subSizeLabel: s.label,
+      subFreqLabel: f.label.toLowerCase(),
+      subPrice: money(full * 0.9),
+      subFull: money(full)
+    };
+  }
+}
+</script>
+</body>
+</html>
