@@ -39,6 +39,18 @@ function check(label, ok, detail) {
       .filter(({ r }) => r.height < 44 && r.height > 0)
       .map(({ el, r }) => `${el.tagName.toLowerCase()} "${(el.textContent || el.id).trim().slice(0, 30)}" ${Math.round(r.height)}px`));
     check(`touch targets at least 44px tall at ${width}px`, small.length === 0, small.join('; '));
+    // Load lazy images, then confirm every picture slot has a decoded photo
+    await page.evaluate(async () => {
+      for (const img of document.querySelectorAll('[data-picture-slot] img')) {
+        img.scrollIntoView({ block: 'center' });
+        await img.decode().catch(() => {});
+      }
+      window.scrollTo(0, 0);
+    });
+    const imgs = await page.evaluate(() => [...document.querySelectorAll('[data-picture-slot] img')].map((i) => ({
+      file: i.currentSrc.split('/').pop(), ok: i.complete && i.naturalWidth > 0, shown: Math.round(i.getBoundingClientRect().width) + 'x' + Math.round(i.getBoundingClientRect().height),
+    })));
+    check(`all 4 photos load at ${width}px`, imgs.length === 4 && imgs.every((i) => i.ok), imgs.map((i) => `${i.file} shown ${i.shown}`).join(', '));
     if (width !== 768) await page.screenshot({ path: path.join(SHOTS, `sundance-${width}.png`), fullPage: true });
     else await page.screenshot({ path: path.join(SHOTS, `sundance-768.png`), fullPage: true });
     await page.close();
