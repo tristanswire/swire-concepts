@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sundance Roofing Co. | Concept site by Swire Studio</title>
+<meta name="description" content="Free roof inspections across Fort Worth, usually within 48 hours. A concept site for a fictional roofing company, designed and built by Swire Studio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14171A">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<p class="concept-banner">Concept site by Swire Studio. Sundance Roofing Co. is a fictional company.</p>
+
+<header class="masthead">
+  <nav class="nav container" aria-label="Primary">
+    <a href="#top" class="logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="15" r="6" fill="#F2B33D"/><path d="M13 2v4M3.5 6.5l2.8 2.8M22.5 6.5l-2.8 2.8M1 15h4M21 15h4" stroke="#F2B33D" stroke-width="2.2" stroke-linecap="round"/><path d="M1 22h24" stroke="#F5F4F0" stroke-width="2.2" stroke-linecap="round"/></svg>
+      Sundance Roofing Co.</a>
+    <ul class="nav__links">
+      <li><a href="#storm">Storm help</a></li>
+      <li><a href="#estimate">Estimate</a></li>
+      <li><a href="#insurance">Insurance</a></li>
+      <li><a href="#materials">Materials</a></li>
+      <li><a href="tel:8175550142" class="nav__phone">(817) 555-0142</a></li>
+      <li><button type="button" class="btn btn--accent btn--sm" data-book aria-haspopup="dialog">Book free inspection</button></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__inner container">
+      <div class="hero__copy">
+        <p class="pill"><span class="pill__dot" aria-hidden="true"></span>Storm response: inspections open this week</p>
+        <h1 id="hero-title" class="hero__title">Hail hit last night? <span class="hl">Start here.</span></h1>
+        <p class="hero__lede">Free roof inspections across Fort Worth, usually within 48 hours. We document the damage, meet your adjuster, and handle the repair start to finish.</p>
+        <div class="hero__ctas">
+          <button type="button" class="btn btn--accent btn--lg" data-book aria-haspopup="dialog">Book a free inspection</button>
+          <a href="#estimate" class="btn btn--outline-light btn--lg">Get an instant estimate</a>
+        </div>
+        <ul class="hero__proof">
+          <li>Class 4 impact-resistant installs</li><li>Written workmanship warranty</li><li>Local crews, no subcontractor hand-offs</li>
+        </ul>
+      </div>
+      <div class="hero__media slot slot--dark" data-picture-slot>Photo: roofer inspecting shingles</div>
+    </div>
+  </section>
+
+  <section id="storm" class="section container" aria-labelledby="storm-title">
+    <p class="eyebrow">Storm checklist</p>
+    <h2 id="storm-title" class="h2 h2--narrow">The first 48 hours after hail</h2>
+    <ol class="checklist">
+      <li class="card"><p class="card__num" aria-hidden="true">01</p><h3 class="h3">Stay off the roof</h3><p class="muted">Wet, dented shingles are slick. Take photos from the ground instead.</p></li>
+      <li class="card"><p class="card__num" aria-hidden="true">02</p><h3 class="h3">Check the easy tells</h3><p class="muted">Dents in gutters, vents and the AC unit usually mean the roof took hits too.</p></li>
+      <li class="card"><p class="card__num" aria-hidden="true">03</p><h3 class="h3">Book an inspection first</h3><p class="muted">Know what's damaged before you call insurance, so your claim starts with facts.</p></li>
+      <li class="card"><p class="card__num" aria-hidden="true">04</p><h3 class="h3">Watch for storm chasers</h3><p class="muted">Out-of-town crews knock fast and leave faster. Hire someone you can call next year.</p></li>
+    </ol>
+  </section>
+
+  <section id="estimate" class="section section--estimate container" aria-labelledby="estimate-title">
+    <div class="estimator">
+      <div class="estimator__form">
+        <p class="eyebrow">Instant estimate</p>
+        <h2 id="estimate-title" class="h2 h2--estimate">What will a new roof cost?</h2>
+
+        <div class="field-head">
+          <label for="sqft">Home size</label>
+          <output id="sqft-out" for="sqft"><span data-out="sqft">2,200</span> sq ft</output>
+        </div>
+        <input id="sqft" class="range" type="range" min="1000" max="5000" step="100" value="2200" aria-valuetext="2,200 sq ft">
+
+        <p id="stories-label" class="field-label">Stories</p>
+        <div class="choices choices--stories" role="group" aria-labelledby="stories-label">
+          <button type="button" class="choice" data-stories="1" aria-pressed="true">1 story</button>
+          <button type="button" class="choice" data-stories="2" aria-pressed="false">2 story</button>
+        </div>
+
+        <p id="material-label" class="field-label">Material</p>
+        <div class="choices choices--materials" role="group" aria-labelledby="material-label">
+          <button type="button" class="choice choice--material" data-material="shingle" aria-pressed="false"><span class="choice__label">Architectural</span><span class="choice__note">Best value</span></button>
+          <button type="button" class="choice choice--material" data-material="class4" aria-pressed="true"><span class="choice__label">Class 4 impact</span><span class="choice__note">Built for hail</span></button>
+          <button type="button" class="choice choice--material" data-material="metal" aria-pressed="false"><span class="choice__label">Standing seam</span><span class="choice__note">Longest life</span></button>
+        </div>
+      </div>
+
+      <div class="estimator__result">
+        <div>
+          <p class="eyebrow eyebrow--dark">Estimated range</p>
+          <p class="estimate-range" aria-live="polite" aria-atomic="true"><span data-out="low">$16,500</span><br>to <span data-out="high">$23,400</span></p>
+          <p class="estimate-note">About <span data-out="roof">2,750</span> sq ft of roof. Includes tear-off, underlayment, flashing and cleanup. Your exact price comes after a free inspection.</p>
+        </div>
+        <button type="button" class="btn btn--accent btn--block" data-book aria-haspopup="dialog">Lock in a free inspection</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="insurance" class="section container" aria-labelledby="insurance-title">
+    <div class="insurance">
+      <div class="insurance__intro">
+        <p class="eyebrow">Insurance claims</p>
+        <h2 id="insurance-title" class="h2 h2--tight">We meet your adjuster on the roof.</h2>
+        <p class="muted insurance__lede">Claims go smoother when the person who found the damage is standing there to show it. We document everything and walk your adjuster through it.</p>
+      </div>
+      <ol class="steps">
+        <li class="step"><span class="step__num" aria-hidden="true">1</span><div><h3 class="h3 h3--step">Free inspection and photo report</h3><p class="muted">Every hit marked and photographed, in a report you can send straight to your insurer.</p></div></li>
+        <li class="step"><span class="step__num" aria-hidden="true">2</span><div><h3 class="h3 h3--step">Adjuster meeting</h3><p class="muted">We're on site when your adjuster comes out, so nothing gets missed.</p></div></li>
+        <li class="step"><span class="step__num" aria-hidden="true">3</span><div><h3 class="h3 h3--step">Repair or replace, one crew</h3><p class="muted">You pay your deductible, we handle the rest, with the same crew from inspection to cleanup.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="materials" class="section container" aria-labelledby="materials-title">
+    <p class="eyebrow">Materials</p>
+    <h2 id="materials-title" class="h2">Pick a roof for Texas weather</h2>
+    <ul class="materials">
+      <li class="material card card--flush">
+        <div class="material__media slot slot--light" data-picture-slot>Architectural shingles</div>
+        <div class="material__body"><h3 class="h3 h3--material">Architectural shingle</h3><p class="muted">The dependable standard. Good looks, good value, typically 15 to 20 years.</p></div>
+      </li>
+      <li class="material material--dark">
+        <div class="material__media slot slot--dark" data-picture-slot>Impact-resistant shingles</div>
+        <div class="material__body"><p class="material__tag">Most chosen after hail</p><h3 class="h3 h3--material">Class 4 impact-resistant</h3><p class="dark-muted">Rated to take hail impact. Ask your insurer whether it lowers your premium.</p></div>
+      </li>
+      <li class="material card card--flush">
+        <div class="material__media slot slot--light" data-picture-slot>Standing seam metal roof</div>
+        <div class="material__body"><h3 class="h3 h3--material">Standing seam metal</h3><p class="muted">The long game. Typically 40 to 60 years, and cooler in August.</p></div>
+      </li>
+    </ul>
+  </section>
+
+  <section class="section section--area container" aria-labelledby="area-title">
+    <p class="eyebrow">Service area</p>
+    <h2 id="area-title" class="h2 h2--area">Fort Worth and the west side</h2>
+    <ul class="areas">
+      <li>Fort Worth</li><li>Aledo</li><li>Benbrook</li><li>Weatherford</li><li>Willow Park</li><li>Burleson</li><li>Crowley</li><li>Keller</li>
+    </ul>
+  </section>
+
+  <section id="book" class="book" aria-labelledby="book-title">
+    <div class="book__inner container">
+      <h2 id="book-title" class="book__title">Get your roof checked <span class="hl">before the next storm.</span></h2>
+      <div class="book__actions">
+        <button type="button" class="btn btn--accent btn--lg" data-book aria-haspopup="dialog">Book a free inspection</button>
+        <a href="tel:8175550142" class="book__phone">Or call (817) 555-0142</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer__inner container">
+    <p>Sundance Roofing Co. is a fictional company. Concept site designed and built by Swire Studio.</p>
+    <a href="https://swirestudio.com">swirestudio.com</a>
+  </div>
+</footer>
+
+<dialog id="book-dialog" class="dialog" aria-labelledby="dialog-title">
+  <div class="dialog__panel">
+    <div class="dialog__head">
+      <h2 id="dialog-title" class="dialog__title">Book a free inspection</h2>
+      <button type="button" class="dialog__close" data-close aria-label="Close">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <form id="book-form" class="dialog__form" novalidate>
+      <div class="form-field">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="form-field">
+        <label for="f-phone">Phone</label>
+        <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+      </div>
+      <div class="form-field">
+        <label for="f-address">Address</label>
+        <input id="f-address" name="address" type="text" autocomplete="street-address" required>
+      </div>
+      <div class="form-field">
+        <label for="f-day">Preferred day</label>
+        <select id="f-day" name="day" required>
+          <option value="">Choose a day</option>
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+          <option>Saturday</option>
+        </select>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden>Please fill in every field.</p>
+      <button type="submit" class="btn btn--accent btn--block">Request inspection</button>
+    </form>
+
+    <div class="dialog__success" id="book-success" hidden>
+      <p id="success-msg" tabindex="-1">This is a concept site, so no request was sent. Sundance Roofing Co. is a fictional company.</p>
+      <button type="button" class="btn btn--dark btn--block" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>

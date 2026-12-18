@@ -1,0 +1,11 @@
+{
+  "name": "swire-concepts-tools",
+  "private": true,
+  "description": "Local checks and image scripts for the concept sites. Not part of any deployed site.",
+  "scripts": {
+    "check:sundance": "node check-sundance.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}

@@ -1,0 +1,21 @@
+# Dependencies
+node_modules/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Vercel
+.vercel/
+
+# Local tool output
+.lighthouseci/
+lighthouse-*.html
+lighthouse-*.json
+*.report.html
+*.report.json
+.cache/
+npm-debug.log*
+.env
+.env.local
+sundance/images/src/

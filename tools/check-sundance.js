@@ -1,0 +1,135 @@
+// Local checks for the Sundance concept site.
+// Usage: serve the repo root (npx serve -l 5173 .), then: node tools/check-sundance.js [baseUrl]
+// Takes screenshots, tests the estimator against hand-calculated cases,
+// drives the booking dialog with the keyboard only, and reports console errors.
+const { chromium } = require('playwright');
+const path = require('path');
+
+const BASE = process.argv[2] || 'http://localhost:5173/sundance/';
+const SHOTS = path.join(__dirname, 'screenshots');
+
+const CASES = [
+  { sqft: 2200, stories: 1, material: 'class4', roof: '2,750', low: '$16,500', high: '$23,400' },
+  { sqft: 3000, stories: 2, material: 'shingle', roof: '1,875', low: '$8,400', high: '$12,200' },
+  { sqft: 5000, stories: 1, material: 'metal', roof: '6,250', low: '$68,800', high: '$93,800' },
+];
+
+let failures = 0;
+function check(label, ok, detail) {
+  console.log((ok ? 'PASS ' : 'FAIL ') + label + (detail ? '  ' + detail : ''));
+  if (!ok) failures++;
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const errors = [];
+
+  // Screenshots and layout checks at three widths
+  for (const width of [375, 768, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: width === 768 ? 1 : 2 });
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(`[${width}] ${m.text()}`); });
+    page.on('pageerror', (e) => errors.push(`[${width}] ${e.message}`));
+    await page.goto(BASE, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    check(`no horizontal overflow at ${width}px`, overflow <= 0, `scrollWidth - innerWidth = ${overflow}`);
+    const small = await page.evaluate(() => [...document.querySelectorAll('a, button, input, select')]
+      .filter((el) => el.offsetParent !== null)
+      .map((el) => ({ el, r: el.getBoundingClientRect() }))
+      .filter(({ r }) => r.height < 44 && r.height > 0)
+      .map(({ el, r }) => `${el.tagName.toLowerCase()} "${(el.textContent || el.id).trim().slice(0, 30)}" ${Math.round(r.height)}px`));
+    check(`touch targets at least 44px tall at ${width}px`, small.length === 0, small.join('; '));
+    if (width !== 768) await page.screenshot({ path: path.join(SHOTS, `sundance-${width}.png`), fullPage: true });
+    else await page.screenshot({ path: path.join(SHOTS, `sundance-768.png`), fullPage: true });
+    await page.close();
+  }
+
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  page.on('console', (m) => { if (m.type() === 'error') errors.push(`[interactions] ${m.text()}`); });
+  page.on('pageerror', (e) => errors.push(`[interactions] ${e.message}`));
+  await page.goto(BASE, { waitUntil: 'networkidle' });
+
+  // Estimator
+  const read = () => page.evaluate(() => ({
+    sqft: document.querySelector('[data-out="sqft"]').textContent,
+    roof: document.querySelector('[data-out="roof"]').textContent,
+    low: document.querySelector('[data-out="low"]').textContent,
+    high: document.querySelector('[data-out="high"]').textContent,
+    pressed: [...document.querySelectorAll('[aria-pressed="true"]')].map((b) => b.dataset.stories || b.dataset.material),
+  }));
+  const initial = await read();
+  check('default state is 2,200 sq ft, 1 story, Class 4', initial.sqft === '2,200' && initial.pressed.join() === '1,class4', JSON.stringify(initial));
+
+  for (const c of CASES) {
+    await page.$eval('#sqft', (el, v) => { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); }, String(c.sqft));
+    await page.click(`[data-stories="${c.stories}"]`);
+    await page.click(`[data-material="${c.material}"]`);
+    const r = await read();
+    check(`estimate ${c.sqft} sq ft, ${c.stories} story, ${c.material}`,
+      r.roof === c.roof && r.low === c.low && r.high === c.high && r.pressed.join() === `${c.stories},${c.material}`,
+      `roof ${r.roof}, ${r.low} to ${r.high}`);
+  }
+
+  // Slider by keyboard: from 5,000 press Home, then ArrowRight once
+  await page.focus('#sqft');
+  await page.keyboard.press('Home');
+  await page.keyboard.press('ArrowRight');
+  const kb = await read();
+  const vt = await page.getAttribute('#sqft', 'aria-valuetext');
+  check('slider responds to keyboard (Home, ArrowRight gives 1,100)', kb.sqft === '1,100' && vt === '1,100 sq ft', `${kb.sqft}, valuetext "${vt}"`);
+
+  // Dialog, keyboard only
+  await page.goto(BASE, { waitUntil: 'networkidle' });
+  let opener = null;
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Tab');
+    const t = await page.evaluate(() => document.activeElement.textContent.trim());
+    if (t === 'Book free inspection') { opener = t; break; }
+  }
+  check('nav booking button reachable by Tab', !!opener);
+  await page.keyboard.press('Enter');
+  check('Enter opens the dialog', await page.evaluate(() => document.getElementById('book-dialog').open));
+  check('focus moves to the Name field', await page.evaluate(() => document.activeElement.id === 'f-name'));
+
+  // Focus stays inside the dialog while tabbing
+  let escaped = false;
+  for (let i = 0; i < 10; i++) {
+    await page.keyboard.press('Tab');
+    const inside = await page.evaluate(() => document.getElementById('book-dialog').contains(document.activeElement) || document.activeElement === document.body);
+    if (!inside) escaped = true;
+  }
+  check('Tab keeps focus inside the dialog', !escaped);
+
+  await page.keyboard.press('Escape');
+  check('Escape closes the dialog', !(await page.evaluate(() => document.getElementById('book-dialog').open)));
+  check('focus returns to the opener', await page.evaluate(() => document.activeElement.textContent.trim() === 'Book free inspection'));
+
+  // Submit empty, then fill and submit
+  await page.keyboard.press('Enter');
+  await page.focus('#book-form button[type="submit"]');
+  await page.keyboard.press('Enter');
+  check('empty submit shows the error and focuses Name', await page.evaluate(() =>
+    !document.getElementById('form-error').hidden && document.activeElement.id === 'f-name' &&
+    document.getElementById('f-name').getAttribute('aria-invalid') === 'true'));
+
+  await page.focus('#f-name');
+  await page.keyboard.type('Jordan Test');
+  await page.keyboard.press('Tab'); await page.keyboard.type('817 555 0100');
+  await page.keyboard.press('Tab'); await page.keyboard.type('100 Main St, Fort Worth');
+  await page.keyboard.press('Tab'); await page.keyboard.press('ArrowDown');
+  const day = await page.$eval('#f-day', (el) => el.value);
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  const successText = await page.evaluate(() => document.activeElement.id === 'success-msg' && document.activeElement.textContent);
+  check('valid submit shows the concept message', successText === 'This is a concept site, so no request was sent. Sundance Roofing Co. is a fictional company.', `day=${day}; "${successText}"`);
+  await page.setViewportSize({ width: 375, height: 760 });
+  await page.screenshot({ path: path.join(SHOTS, 'sundance-dialog-375.png') });
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Enter');
+  check('Close button closes the dialog', !(await page.evaluate(() => document.getElementById('book-dialog').open)));
+
+  check('no console errors', errors.length === 0, errors.join(' | '));
+  await browser.close();
+  console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');
+  process.exit(failures ? 1 : 0);
+})();
