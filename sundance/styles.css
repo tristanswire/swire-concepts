@@ -254,6 +254,17 @@ a:hover, button:hover { opacity: .85; }
 }
 .hero__media { flex: 1 1 380px; aspect-ratio: 4 / 5; border-radius: var(--radius-card); }
 
+/* Tablets: the photo sits under the text, so a 16:10 crop keeps it short */
+@media (min-width: 600px) and (max-width: 1023px) {
+  .hero__media { flex-basis: 100%; aspect-ratio: 16 / 10; }
+}
+
+/* Desktop: keep the 4:5 photo beside the text from 1024px up */
+@media (min-width: 1024px) {
+  .hero__inner { flex-wrap: nowrap; }
+  .hero__media { flex: 0 1 380px; }
+}
+
 @media (min-width: 768px) {
   .hero__inner { padding-top: 56px; padding-bottom: 96px; gap: 56px; }
 }

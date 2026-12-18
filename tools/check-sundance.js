@@ -56,6 +56,30 @@ function check(label, ok, detail) {
     await page.close();
   }
 
+  // Hero photo ratio at the breakpoint edges: 4:5 on phones and desktop,
+  // 16:10 under the text from 600 to 1023px, beside the text from 1024px.
+  for (const [width, ratio, beside] of [[375, 0.8, false], [599, 0.8, false], [600, 1.6, false], [768, 1.6, false], [1023, 1.6, false], [1024, 0.8, true], [1280, 0.8, true]]) {
+    const pg = await browser.newPage({ viewport: { width, height: 900 } });
+    await pg.goto(BASE, { waitUntil: 'networkidle' });
+    const m = await pg.evaluate(() => {
+      const media = document.querySelector('.hero__media').getBoundingClientRect();
+      const copy = document.querySelector('.hero__copy').getBoundingClientRect();
+      const img = document.querySelector('.hero__media img');
+      return { w: media.width, h: media.height, beside: media.top < copy.bottom && media.left >= copy.right, file: img.currentSrc.split('/').pop() };
+    });
+    const r = m.w / m.h;
+    check(`hero at ${width}px is ${ratio === 0.8 ? '4:5' : '16:10'}${beside ? ' beside the text' : ''}`,
+      Math.abs(r - ratio) < 0.02 && m.beside === beside, `${Math.round(m.w)}x${Math.round(m.h)}, ${m.file}`);
+    await pg.close();
+  }
+
+  // No WebP may be larger than its JPG
+  const fs = require('fs');
+  const imgDir = path.join(__dirname, '..', 'sundance', 'images');
+  const bigger = fs.readdirSync(imgDir).filter((f) => f.endsWith('.webp'))
+    .filter((f) => fs.statSync(path.join(imgDir, f)).size > fs.statSync(path.join(imgDir, f.replace('.webp', '.jpg'))).size);
+  check('every WebP is smaller than its JPG', bigger.length === 0, bigger.join(', '));
+
   const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`[interactions] ${m.text()}`); });
   page.on('pageerror', (e) => errors.push(`[interactions] ${e.message}`));
