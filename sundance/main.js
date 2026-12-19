@@ -123,7 +123,12 @@
   });
 
   dialog.addEventListener('close', function () {
-    if (opener && document.body.contains(opener)) opener.focus();
+    // The browser usually restores focus itself. Only step in if focus was
+    // left on the page body or inside the closed dialog, so a late close
+    // event never pulls focus away from wherever the user has moved on to.
+    var active = document.activeElement;
+    var focusLost = !active || active === document.body || dialog.contains(active);
+    if (opener && focusLost && document.body.contains(opener)) opener.focus();
     opener = null;
   });
 

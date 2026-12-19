@@ -164,6 +164,17 @@ function check(label, ok, detail) {
   await page.keyboard.press('Enter');
   check('Close button closes the dialog', !(await page.evaluate(() => document.getElementById('book-dialog').open)));
 
+  // A close event that arrives after focus has moved on must leave it there.
+  await page.click('[data-book]');
+  const kept = await page.evaluate(() => new Promise((resolve) => {
+    const dlg = document.getElementById('book-dialog');
+    const target = document.getElementById('sqft');
+    dlg.close();
+    target.focus();
+    setTimeout(() => resolve(document.activeElement === target), 100);
+  }));
+  check('a late close event leaves focus where it moved', kept);
+
   check('no console errors', errors.length === 0, errors.join(' | '));
   await browser.close();
   console.log(failures ? `\n${failures} check(s) failed` : '\nAll checks passed');

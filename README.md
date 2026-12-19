@@ -5,7 +5,7 @@ Concept websites by Swire Studio. Fictional brands, built as real, working sites
 
 | Folder | Brand | Domain | Status |
 | --- | --- | --- | --- |
-| `sundance/` | Sundance Roofing Co. | roofing.swirestudio.com | Built, photos still needed (see `sundance/CREDITS.md`) |
+| `sundance/` | Sundance Roofing Co. | roofing.swirestudio.com | Built, photo credits pending, two photos to be replaced (see `sundance/CREDITS.md`) |
 | `coffee/` | Low Water Coffee Roasters | coffee.swirestudio.com | Built, photo credits pending (see `coffee/CREDITS.md`) |
 
 Each site is plain HTML, CSS and vanilla JS. No framework, no build step. The approved designs live in `design-reference/`.
@@ -27,6 +27,27 @@ cd tools && npm install && cd .. && node tools/check-sundance.js && node tools/c
 ```
 
 Photos are cropped and encoded with `python3 tools/process-photos.py <site>`; see the script's header for details.
+
+## Deploy
+
+One Vercel project serves every site from `main`. In the project's Settings, Build and Deployment:
+
+| Setting | Value |
+| --- | --- |
+| Framework Preset | Other |
+| Root Directory | blank (the repo root) |
+| Build Command | none (turn on Override and leave it empty) |
+| Output Directory | `.` (the repo root; turn on Override) |
+| Install Command | none (turn on Override and leave it empty) |
+
+`.vercelignore` keeps `design-reference/`, `tools/`, this README and both `images/src/` folders out of the deployment.
+
+Under Settings, Domains, add both subdomains to the project:
+
+- `roofing.swirestudio.com`
+- `coffee.swirestudio.com`
+
+Then add the DNS record Vercel shows for each one (a CNAME at the `swirestudio.com` DNS host). The project's own `*.vercel.app` address shows the landing page.
 
 ## Routing on Vercel
 
