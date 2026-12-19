@@ -19,3 +19,4 @@ npm-debug.log*
 .env
 .env.local
 sundance/images/src/
+coffee/images/src/

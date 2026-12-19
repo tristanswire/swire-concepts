@@ -7,6 +7,11 @@
       "destination": "/sundance/:path*"
     },
     {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "coffee.swirestudio.com" }],
+      "destination": "/coffee/:path*"
+    },
+    {
       "source": "/",
       "destination": "/landing/"
     }

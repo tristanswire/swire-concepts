@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Low Water Coffee Roasters | Concept site by Swire Studio</title>
+<meta name="description" content="Small-batch coffee roasted every Tuesday in Fort Worth. A concept site for a fictional coffee roaster, designed and built by Swire Studio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F7F4EE">
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:wght@400;500;600&amp;display=swap"></noscript>
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+
+<p class="concept-banner">Concept site by Swire Studio. Low Water Coffee Roasters is a fictional company.</p>
+
+<header class="masthead">
+  <nav class="nav container" aria-label="Primary">
+    <a href="#top" class="logo"><span class="logo__name">Low Water</span><span class="logo__sub">Coffee Roasters</span></a>
+    <ul class="nav__links">
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#subscribe">Subscribe</a></li>
+      <li><a href="#cafe">Café</a></li>
+      <li><a href="#story">Our story</a></li>
+      <li>
+        <button type="button" class="bag-btn" id="bag-btn" aria-haspopup="dialog" aria-label="Bag, 0 items">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5h11l-1 9h-9z M5.5 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          Bag <span class="bag-btn__count" data-bag-count>0</span>
+        </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="hero container" aria-labelledby="hero-title">
+    <div class="hero__copy">
+      <h1 id="hero-title" class="hero__title">Roasted where the river <span class="hl">runs low.</span></h1>
+      <div class="hero__foot">
+        <p class="hero__lede">Small-batch coffee roasted every Tuesday in Fort Worth. Shipped Wednesday, or picked up at the café.</p>
+        <div class="hero__ctas">
+          <a href="#shop" class="btn btn--ink">Shop coffee</a>
+          <a href="#subscribe" class="btn btn--cta">Start a subscription</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__media slot" data-picture-slot>
+      <picture>
+        <source media="(min-width: 600px) and (max-width: 1023px)" type="image/webp" srcset="images/hero-wide-760.webp 760w, images/hero-wide-1200.webp 1200w, images/hero-wide-1900.webp 1900w" sizes="(min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)" width="1200" height="750">
+        <source media="(min-width: 600px) and (max-width: 1023px)" srcset="images/hero-wide-760.jpg 760w, images/hero-wide-1200.jpg 1200w, images/hero-wide-1900.jpg 1900w" sizes="(min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)" width="1200" height="750">
+        <source type="image/webp" srcset="images/hero-400.webp 400w, images/hero-800.webp 800w, images/hero-1120.webp 1120w" sizes="(min-width: 1024px) 400px, calc(100vw - 40px)">
+        <img src="images/hero-800.jpg" srcset="images/hero-400.jpg 400w, images/hero-800.jpg 800w, images/hero-1120.jpg 1120w" sizes="(min-width: 1024px) 400px, calc(100vw - 40px)" width="800" height="1000" alt="A person pours water from a gooseneck kettle into a paper filter set over a glass carafe, on a wooden board outdoors among pine trees" decoding="async">
+      </picture>
+    </div>
+  </section>
+
+  <div class="ticker">
+    <ul class="ticker__inner">
+      <li>Roasted Tuesdays</li><li>Shipped Wednesdays</li><li>Free local pickup</li><li>Free shipping on subscriptions</li>
+    </ul>
+  </div>
+
+  <section id="shop" class="section container" aria-labelledby="shop-title">
+    <div class="shop__head">
+      <h2 id="shop-title" class="h2 h2--shop">On the roaster<br>this week</h2>
+      <a href="#shop" class="text-link">Shop all coffee</a>
+    </div>
+    <ul class="products">
+      <li class="product" data-product="crossing">
+        <div class="product__art" style="--tint: var(--tint-1)" role="img" aria-label="Bag label: Low Water, House blend, Crossing, Colombia and Brazil">
+          <div class="label">
+            <p class="label__kind">Low Water · House blend</p>
+            <p class="label__name">Crossing</p>
+            <p class="label__origin">Colombia and Brazil</p>
+          </div>
+        </div>
+        <div class="product__row">
+          <h3 id="p-crossing" class="product__name">Crossing</h3>
+          <span class="product__price">$18 / 12 oz</span>
+        </div>
+        <p class="product__notes">Milk chocolate, toasted pecan, brown sugar</p>
+        <button type="button" class="btn btn--outline" data-add="crossing" aria-describedby="p-crossing">Add to bag</button>
+      </li>
+      <li class="product" data-product="clearfork">
+        <div class="product__art" style="--tint: var(--tint-2)" role="img" aria-label="Bag label: Low Water, Single origin, Clear Fork, Ethiopia, Guji">
+          <div class="label">
+            <p class="label__kind">Low Water · Single origin</p>
+            <p class="label__name">Clear Fork</p>
+            <p class="label__origin">Ethiopia, Guji</p>
+          </div>
+        </div>
+        <div class="product__row">
+          <h3 id="p-clearfork" class="product__name">Clear Fork</h3>
+          <span class="product__price">$22 / 12 oz</span>
+        </div>
+        <p class="product__notes">Peach, jasmine, honey</p>
+        <button type="button" class="btn btn--outline" data-add="clearfork" aria-describedby="p-clearfork">Add to bag</button>
+      </li>
+      <li class="product" data-product="slowwater">
+        <div class="product__art" style="--tint: var(--tint-3)" role="img" aria-label="Bag label: Low Water, Decaf, Slow Water, Colombia, sugarcane process">
+          <div class="label">
+            <p class="label__kind">Low Water · Decaf</p>
+            <p class="label__name">Slow Water</p>
+            <p class="label__origin">Colombia, sugarcane process</p>
+          </div>
+        </div>
+        <div class="product__row">
+          <h3 id="p-slowwater" class="product__name">Slow Water</h3>
+          <span class="product__price">$19 / 12 oz</span>
+        </div>
+        <p class="product__notes">Cocoa, cherry, caramel</p>
+        <button type="button" class="btn btn--outline" data-add="slowwater" aria-describedby="p-slowwater">Add to bag</button>
+      </li>
+    </ul>
+  </section>
+
+  <section id="subscribe" class="section container" aria-labelledby="sub-title">
+    <div class="sub">
+      <div class="sub__builder">
+        <p class="eyebrow eyebrow--dark">Subscriptions</p>
+        <h2 id="sub-title" class="h2 h2--sub">Never run out.<br>Save 10% every bag.</h2>
+
+        <p id="sub-coffee-label" class="field-label">Coffee</p>
+        <div class="chips" role="group" aria-labelledby="sub-coffee-label">
+          <button type="button" class="chip" data-sub-coffee="crossing" aria-pressed="true">Crossing</button>
+          <button type="button" class="chip" data-sub-coffee="clearfork" aria-pressed="false">Clear Fork</button>
+          <button type="button" class="chip" data-sub-coffee="slowwater" aria-pressed="false">Slow Water</button>
+        </div>
+
+        <p id="sub-size-label" class="field-label">Bag size</p>
+        <div class="chips" role="group" aria-labelledby="sub-size-label">
+          <button type="button" class="chip" data-sub-size="small" aria-pressed="true">12 oz</button>
+          <button type="button" class="chip" data-sub-size="large" aria-pressed="false">2 lb</button>
+        </div>
+
+        <p id="sub-freq-label" class="field-label">How often</p>
+        <div class="chips chips--last" role="group" aria-labelledby="sub-freq-label">
+          <button type="button" class="chip" data-sub-freq="two" aria-pressed="true">Every 2 weeks</button>
+          <button type="button" class="chip" data-sub-freq="four" aria-pressed="false">Every 4 weeks</button>
+        </div>
+      </div>
+
+      <div class="sub__summary">
+        <div aria-live="polite" aria-atomic="true">
+          <p class="eyebrow eyebrow--light">Your subscription</p>
+          <p class="sub__name" data-sub="name">Crossing</p>
+          <p class="sub__detail"><span data-sub="size">12 oz</span>, <span data-sub="freq">every 2 weeks</span></p>
+          <p class="sub__price" data-sub="price">$16.20</p>
+          <p class="sub__note">per delivery, free shipping. <s><span class="visually-hidden">Regular price </span><span data-sub="full">$18.00</span></s></p>
+        </div>
+        <div class="sub__actions">
+          <button type="button" class="btn btn--cta btn--block" id="sub-start">Start subscription</button>
+          <p class="concept-note" id="sub-note" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cafe" class="section cafe container" aria-labelledby="cafe-title">
+    <div class="cafe__media slot" data-picture-slot>
+      <picture>
+        <source type="image/webp" srcset="images/cafe-480.webp 480w, images/cafe-800.webp 800w, images/cafe-1200.webp 1200w, images/cafe-1600.webp 1600w" sizes="(min-width: 1024px) 600px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)">
+        <img src="images/cafe-800.jpg" srcset="images/cafe-480.jpg 480w, images/cafe-800.jpg 800w, images/cafe-1200.jpg 1200w, images/cafe-1600.jpg 1600w" sizes="(min-width: 1024px) 600px, (min-width: 768px) calc(100vw - 80px), calc(100vw - 40px)" width="800" height="640" alt="A roaster in a black cap writes on a clipboard beside a black coffee roaster, in front of a glass block wall" loading="lazy" decoding="async">
+      </picture>
+    </div>
+    <div class="cafe__copy">
+      <p class="eyebrow">The café</p>
+      <h2 id="cafe-title" class="h2 h2--cafe">Come watch us roast.</h2>
+      <p class="muted cafe__lede">Our roaster sits behind the counter on the Near Southside. Tuesday mornings smell the best.</p>
+      <div class="cafe__facts">
+        <div><p class="cafe__fact-title">Hours</p><p class="muted small">Mon to Fri, 6:30 am to 3 pm<br>Sat and Sun, 7:30 am to 3 pm</p></div>
+        <div><p class="cafe__fact-title">Find us</p><p class="muted small">Near Southside<br>Fort Worth, Texas</p></div>
+      </div>
+      <ul class="menu">
+        <li><span>Drip, today's roast</span><span>$3.50</span></li>
+        <li><span>Cortado</span><span>$4.25</span></li>
+        <li><span>Pour-over, any single origin</span><span>$5.00</span></li>
+        <li><span>Iced Crossing latte</span><span>$5.50</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="story" class="story container" aria-labelledby="story-title">
+    <h2 id="story-title" class="eyebrow eyebrow--story">Why Low Water</h2>
+    <p class="story__text">The Trinity has low-water crossings, the spots where you can walk across when the river slows down. <span class="hl">That's how we think about coffee: slow down long enough to get across.</span></p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div>
+        <h2 class="footer__title">New roasts, first.</h2>
+        <form class="signup" id="signup" novalidate>
+          <label for="email" class="visually-hidden">Email address</label>
+          <input id="email" name="email" type="email" placeholder="you@email.com" autocomplete="email" required>
+          <button type="submit" class="btn btn--light">Sign up</button>
+        </form>
+        <p class="signup__error" id="email-error" role="alert" hidden>Enter a valid email address.</p>
+        <p class="signup__done" id="signup-done" tabindex="-1" hidden>This is a concept site, so no email was saved. Low Water Coffee Roasters is a fictional company.</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="#shop">Shop</a></li><li><a href="#subscribe">Subscribe</a></li><li><a href="#cafe">Café</a></li><li><a href="#story">Wholesale</a></li>
+      </ul>
+    </div>
+    <div class="footer__bottom">
+      <p>Low Water Coffee Roasters is a fictional company. Concept site designed and built by Swire Studio.</p>
+      <a href="https://swirestudio.com">swirestudio.com</a>
+    </div>
+  </div>
+</footer>
+
+<p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+<dialog id="bag" class="drawer" aria-labelledby="bag-title">
+  <div class="drawer__panel">
+    <div class="drawer__head">
+      <h2 id="bag-title" class="drawer__title">Your bag</h2>
+      <button type="button" class="drawer__close" data-close aria-label="Close bag">
+        <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M4 4l12 12M16 4L4 16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <p class="drawer__empty" id="bag-empty">Your bag is empty.</p>
+    <ul class="drawer__items" id="bag-items"></ul>
+    <div class="drawer__foot" id="bag-foot" hidden>
+      <p class="drawer__subtotal"><span>Subtotal</span><span id="bag-subtotal">$0.00</span></p>
+      <button type="button" class="btn btn--cta btn--block" id="checkout">Check out</button>
+      <p class="concept-note" id="checkout-note" role="status"></p>
+    </div>
+  </div>
+</dialog>
+
+</body>
+</html>
