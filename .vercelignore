@@ -1,5 +1,12 @@
-design-reference/
-tools/
-README.md
+# The deployment serves the repo root, so this is an allowlist: ignore
+# everything at the root, then allow only the sites and the routing config.
+/*
+!/sundance
+!/coffee
+!/landing
+!/vercel.json
+
+# Inside the allowed folders, keep out notes and the photo originals.
+*.md
 sundance/images/src/
 coffee/images/src/

@@ -40,7 +40,7 @@ One Vercel project serves every site from `main`. In the project's Settings, Bui
 | Output Directory | `.` (the repo root; turn on Override) |
 | Install Command | none (turn on Override and leave it empty) |
 
-`.vercelignore` keeps `design-reference/`, `tools/`, this README and both `images/src/` folders out of the deployment.
+Because the whole repo root is the output, `.vercelignore` is an allowlist: it ignores everything at the root, then allows only `sundance/`, `coffee/`, `landing/` and `vercel.json`. Inside those folders it also drops every `*.md` file and both `images/src/` folders. So `tools/`, `design-reference/`, this README and the credits files are never served.
 
 Under Settings, Domains, add both subdomains to the project:
 
@@ -59,7 +59,7 @@ Then add the DNS record Vercel shows for each one (a CNAME at the `swirestudio.c
 
 Vercel checks for a real file before it applies rewrites. That is why the landing page lives in `landing/` and not in a root `index.html`: a root `index.html` would win over the rewrite, and `roofing.swirestudio.com/` would show the landing page.
 
-To add another site, build it in its own folder, then add a rule like the coffee one to `rewrites`, above the `"/"` fallback, and add the domain to the project under Settings, Domains:
+To add another site, build it in its own folder, allow that folder in `.vercelignore` (for example `!/example`), then add a rule like the coffee one to `rewrites`, above the `"/"` fallback, and add the domain to the project under Settings, Domains:
 
 ```json
 {
