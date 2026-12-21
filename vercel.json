@@ -2,9 +2,19 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/",
+      "has": [{ "type": "host", "value": "roofing.swirestudio.com" }],
+      "destination": "/sundance/index.html"
+    },
+    {
       "source": "/:path*",
       "has": [{ "type": "host", "value": "roofing.swirestudio.com" }],
       "destination": "/sundance/:path*"
+    },
+    {
+      "source": "/",
+      "has": [{ "type": "host", "value": "coffee.swirestudio.com" }],
+      "destination": "/coffee/index.html"
     },
     {
       "source": "/:path*",
@@ -13,7 +23,11 @@
     },
     {
       "source": "/",
-      "destination": "/landing/"
+      "missing": [
+        { "type": "host", "value": "roofing.swirestudio.com" },
+        { "type": "host", "value": "coffee.swirestudio.com" }
+      ],
+      "destination": "/landing/index.html"
     }
   ],
   "headers": [

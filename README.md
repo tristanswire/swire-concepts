@@ -51,17 +51,24 @@ Then add the DNS record Vercel shows for each one (a CNAME at the `swirestudio.c
 
 ## Routing on Vercel
 
-`vercel.json` maps each subdomain to its folder with a host-based rewrite:
+`vercel.json` maps each subdomain to its folder with host-based rewrites, listed in this order:
 
-- `roofing.swirestudio.com/*` serves `sundance/*`
-- `coffee.swirestudio.com/*` serves `coffee/*`
-- any other host at `/` serves `landing/`, a small page linking to each site
+- `roofing.swirestudio.com/` serves `sundance/index.html`, and `roofing.swirestudio.com/*` serves `sundance/*`
+- `coffee.swirestudio.com/` serves `coffee/index.html`, and `coffee.swirestudio.com/*` serves `coffee/*`
+- `/` on any other host (such as `swire-concepts.vercel.app`) serves `landing/index.html`, a small page linking to each site
 
-Vercel checks for a real file before it applies rewrites. That is why the landing page lives in `landing/` and not in a root `index.html`: a root `index.html` would win over the rewrite, and `roofing.swirestudio.com/` would show the landing page.
+Each site needs its own rule for `/`. Vercel compiles `"/:path*"` to a pattern that matches `/styles.css` but not the bare `/`, so without it the subdomain root falls through to the landing rule. The `/` rules point at `index.html` so every destination is a real file.
 
-To add another site, build it in its own folder, allow that folder in `.vercelignore` (for example `!/example`), then add a rule like the coffee one to `rewrites`, above the `"/"` fallback, and add the domain to the project under Settings, Domains:
+Vercel checks for a real file before it applies rewrites. That is why the landing page lives in `landing/` and not in a root `index.html`: a root `index.html` would win over the rewrites on every host. It also means the `/sundance/` and `/coffee/` paths work on any host. Relative links in each site (`styles.css`, `main.js`, `images/...`) resolve against the subdomain root and go through the `/:path*` rule.
+
+To add another site, build it in its own folder, allow that folder in `.vercelignore` (for example `!/example`), add both rules below to `rewrites` above the landing rule, add the host to the landing rule's `missing` list, and add the domain to the project under Settings, Domains:
 
 ```json
+{
+  "source": "/",
+  "has": [{ "type": "host", "value": "example.swirestudio.com" }],
+  "destination": "/example/index.html"
+},
 {
   "source": "/:path*",
   "has": [{ "type": "host", "value": "example.swirestudio.com" }],
@@ -69,4 +76,4 @@ To add another site, build it in its own folder, allow that folder in `.vercelig
 }
 ```
 
-Host conditions do not run under `vercel dev`, so test routing on a preview deployment with the real domains attached. Every response also gets an `X-Robots-Tag: noindex` header, because these are concept sites and not real businesses.
+`vercel dev` needs a Vercel login, and the domains only reach production, so check host routing on the live domains after a deploy. Every response also gets an `X-Robots-Tag: noindex` header, because these are concept sites and not real businesses.
