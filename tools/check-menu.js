@@ -105,10 +105,13 @@ module.exports = async function checkMenu(browser, opts, check, watch) {
   check('button click opens the menu: aria-expanded="true", name "Close menu"', s.expanded === 'true' && s.label === 'Close menu' && s.menuShown, JSON.stringify({ expanded: s.expanded, label: s.label }));
   check('open menu is a full-width panel below the header', s.panel.left === 0 && s.panel.width === 375 && Math.abs(s.panel.top - s.headerBottom) <= 1, `top ${s.panel.top}, header ends ${s.headerBottom}, width ${s.panel.width}`);
   check('menu links are stacked and at least 44px tall', s.linkHeights.length === 4 && s.linkHeights.every((h) => h >= 44), s.linkHeights.join(', '));
+  // Measured from where the page was when the menu opened: the Tab order
+  // check above can leave it scrolled a little, to bring focus into view.
+  const before = await page.evaluate(() => window.scrollY);
   await page.mouse.move(180, 700);
   await page.mouse.wheel(0, 600); await page.waitForTimeout(300);
-  const scrolled = await page.evaluate(() => window.scrollY);
-  check('page scroll is locked while the menu is open', s.locked && scrolled === 0, `overflow hidden: ${s.locked}, scrollY after wheel ${scrolled}`);
+  const scrolled = (await page.evaluate(() => window.scrollY)) - before;
+  check('page scroll is locked while the menu is open', s.locked && scrolled === 0, `overflow hidden: ${s.locked}, wheel moved the page ${scrolled}px (it was at ${before}px)`);
   await page.mouse.move(0, 0);
   await page.evaluate(() => document.activeElement.blur()); // no focus ring in the screenshot
   await page.screenshot({ path: path.join(SHOTS, `${site}-375-menu.png`) });

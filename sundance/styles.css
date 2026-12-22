@@ -200,6 +200,24 @@ a:hover, button:hover { opacity: .85; }
 }
 .nav__actions .nav__phone { font-weight: 600; }
 
+/* Phone and booking bar, shown only on phones (see the collapsed nav). */
+.topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-block: 8px;
+  font-size: 15px;
+}
+.topbar__phone {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
 /* Menu button: shown only below 1160px, and only once the head script has
    added the js class, so without JavaScript every link stays in the header. */
 .menu-btn {
@@ -245,10 +263,9 @@ a:hover, button:hover { opacity: .85; }
 }
 
 /* Collapsed nav, below 1160px, where the full nav no longer fits on one
-   line: menu button and logo on the first row, phone and booking on the
-   second, section links in a panel that drops down below the header. The
-   menu button comes first in the HTML too, so Tab follows what is on
-   screen, left to right and top to bottom. */
+   line: logo on the left, menu button on the right, section links in a
+   panel that drops down below the header. The menu button comes last in
+   the HTML too, so Tab follows what is on screen. */
 @media (max-width: 1159px) {
   .js .nav { gap: 8px; }
   .js .logo {
@@ -257,11 +274,10 @@ a:hover, button:hover { opacity: .85; }
     /* Scales down below 375px so the menu button stays beside the logo. */
     font-size: min(22px, calc((100vw - 130px) / 11.1));
   }
-  /* Pulled left so the icon, not the button's padding, lines up with the
-     text edge below; the full 44px stays tappable. */
-  .js .menu-btn { display: inline-flex; margin-left: -11px; }
+  /* Pulled right so the icon, not the button's padding, lines up with the
+     text edge; the full 44px stays tappable. */
+  .js .menu-btn { display: inline-flex; margin-right: -11px; }
   .js .nav__group { display: contents; }
-  .js .nav__actions { flex-basis: 100%; gap: 4px 20px; }
 
   .js .nav__links {
     position: absolute;
@@ -308,12 +324,27 @@ a:hover, button:hover { opacity: .85; }
   .js .logo { font-size: 26px; }
   .js .nav__links a { font-size: 30px; }
 }
-/* From 790px everything fits on one row with at least 16px between items
-   (the row needs 789.1px with the web fonts, 779.8px with the fallbacks):
-   menu button, logo, then phone and booking on the right. */
+/* From 790px everything fits on one row with at least 16px between items:
+   logo, phone, booking, then the menu button at the end. */
 @media (min-width: 790px) and (max-width: 1159px) {
   .js .nav { flex-wrap: nowrap; gap: 16px; }
-  .js .nav__actions { flex-basis: auto; flex-wrap: nowrap; gap: 8px 28px; }
+  .js .nav__actions { flex-wrap: nowrap; gap: 8px 28px; }
+}
+/* Below 790px the phone and booking move to their own bar above the logo
+   and menu button. The bar holds its own copies, first in the HTML, so Tab
+   reaches them first; the header's pair is hidden here. */
+.topbar { display: none; }
+@media (max-width: 789px) {
+  .js .topbar {
+    display: block;
+    border-bottom: 1px solid var(--dark-line);
+  }
+  .js .nav__actions { display: none; }
+}
+/* The smallest phones: tighter so the button stays on one line. */
+@media (max-width: 359px) {
+  .topbar__inner { gap: 8px; font-size: 14px; }
+  .topbar .btn--sm { padding-inline: 14px; font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav__links,

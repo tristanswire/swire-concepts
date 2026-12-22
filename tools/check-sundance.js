@@ -77,33 +77,47 @@ function check(label, ok, detail) {
   // Menu (collapsed below 1160px)
   await checkMenu(browser, {
     base: BASE, site: 'sundance', breakpoint: 1160,
-    keep: ['.nav__phone', '.nav__actions [data-book]'],
-    opener: '.nav__actions [data-book]', dialog: '#book-dialog',
+    keep: ['.topbar__phone', '.topbar [data-book]'],
+    opener: '.topbar [data-book]', dialog: '#book-dialog',
   }, check, (pg, tag) => {
     pg.on('console', (m) => { if (m.type() === 'error') errors.push(`[${tag}] ${m.text()}`); });
     pg.on('pageerror', (e) => errors.push(`[${tag}] ${e.message}`));
   });
 
-  // Header rows below the menu breakpoint: two rows (menu button and logo,
-  // then phone and booking) up to 789px, one row from 790 to 1159px with at
-  // least 16px between items, in the order menu, logo, phone, booking.
-  for (const [width, oneRow] of [[375, false], [768, false], [789, false], [790, true], [1024, true], [1159, true]]) {
+  // Header rows below the menu breakpoint. Up to 789px: phone and booking
+  // in their own bar, then the logo on the left and the menu button on the
+  // right. From 790 to 1159px: one row with at least 16px between items, in
+  // the order logo, phone, booking, menu. The menu icon lines up with the
+  // right text edge at every width.
+  for (const [width, oneRow] of [[320, false], [375, false], [768, false], [789, false], [790, true], [1024, true], [1159, true]]) {
     const pg = await browser.newPage({ viewport: { width, height: 800 } });
     await pg.goto(BASE, { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);
     const h = await pg.evaluate(() => {
-      const items = ['.menu-btn', '.logo', '.nav__phone', '.nav__actions [data-book]'].map((s) => document.querySelector(s).getBoundingClientRect());
+      const rect = (s) => document.querySelector(s).getBoundingClientRect();
+      const shown = (s) => rect(s).width > 0;
       const cy = (r) => (r.top + r.bottom) / 2;
-      const header = document.querySelector('.masthead').getBoundingClientRect().height;
-      const icon = document.querySelector('.menu-btn__icon').getBoundingClientRect().left;
-      const textEdge = document.querySelector('.hero__title').getBoundingClientRect().left;
-      return { iconOff: Math.round((icon - textEdge) * 10) / 10, btn: `${Math.round(items[0].width)}x${Math.round(items[0].height)}`,
-        same: items.every((r) => Math.abs(cy(r) - cy(items[0])) < 6), gaps: items.slice(1).map((r, i) => Math.round(r.left - items[i].right)), header: Math.round(header),
-        twoRows: Math.abs(cy(items[0]) - cy(items[1])) < 6 && items[0].right <= items[1].left && items[2].top >= items[1].bottom && items[3].top >= items[1].bottom };
+      const logo = rect('.logo'), menu = rect('.menu-btn');
+      const nav = document.querySelector('.nav');
+      const edge = nav.getBoundingClientRect().right - parseFloat(getComputedStyle(nav).paddingRight);
+      const out = { header: Math.round(rect('.masthead').height), btn: `${Math.round(menu.width)}x${Math.round(menu.height)}`,
+        iconOff: Math.round((rect('.menu-btn__icon').right - edge) * 10) / 10 };
+      if (shown('.topbar')) {
+        const phone = rect('.topbar__phone'), book = rect('.topbar [data-book]');
+        out.bar = Math.abs(cy(phone) - cy(book)) < 6 && phone.right <= book.left && book.height <= 48
+          && Math.max(phone.bottom, book.bottom) <= Math.min(logo.top, menu.top)
+          && Math.abs(cy(logo) - cy(menu)) < 6 && logo.right <= menu.left
+          && !shown('.nav__phone') && !shown('.nav__actions [data-book]');
+      } else {
+        const items = [logo, rect('.nav__phone'), rect('.nav__actions [data-book]'), menu];
+        out.same = items.every((r) => Math.abs(cy(r) - cy(items[0])) < 6);
+        out.gaps = items.slice(1).map((r, i) => Math.round(r.left - items[i].right));
+      }
+      return out;
     });
-    if (oneRow) check(`${width}px: menu, logo, phone and booking on one row, 16px or more apart`, h.same && h.gaps.every((g) => g >= 16), `gaps ${h.gaps.join(', ')}px, header ${h.header}px`);
-    else check(`${width}px: menu button then logo on the first row, phone and booking below`, h.twoRows, `header ${h.header}px`);
-    check(`${width}px: menu icon lines up with the text edge below, button still 44x44`, Math.abs(h.iconOff) <= 0.5 && h.btn === '44x44', `icon ${h.iconOff}px from the text edge, button ${h.btn}`);
+    if (oneRow) check(`${width}px: logo, phone, booking and menu on one row, 16px or more apart`, !!h.same && h.gaps.every((g) => g >= 16), `gaps ${h.gaps}px, header ${h.header}px`);
+    else check(`${width}px: phone and booking in their own bar, then logo left and menu right`, h.bar === true, `header ${h.header}px`);
+    check(`${width}px: menu icon lines up with the right text edge, button still 44x44`, Math.abs(h.iconOff) <= 0.5 && h.btn === '44x44', `icon ${h.iconOff}px from the text edge, button ${h.btn}`);
     if (width === 1024) {
       await pg.click('.menu-btn'); await pg.waitForTimeout(350);
       const panel = await pg.evaluate(() => { const r = document.getElementById('site-menu').getBoundingClientRect(); return { top: Math.round(r.top), width: Math.round(r.width), header: Math.round(document.querySelector('.masthead').getBoundingClientRect().bottom) }; });
