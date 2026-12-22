@@ -257,7 +257,9 @@ a:hover, button:hover { opacity: .85; }
     /* Scales down below 375px so the menu button stays beside the logo. */
     font-size: min(22px, calc((100vw - 130px) / 11.1));
   }
-  .js .menu-btn { display: inline-flex; }
+  /* Pulled left so the icon, not the button's padding, lines up with the
+     text edge below; the full 44px stays tappable. */
+  .js .menu-btn { display: inline-flex; margin-left: -11px; }
   .js .nav__group { display: contents; }
   .js .nav__actions { flex-basis: 100%; gap: 4px 20px; }
 
@@ -306,10 +308,10 @@ a:hover, button:hover { opacity: .85; }
   .js .logo { font-size: 26px; }
   .js .nav__links a { font-size: 30px; }
 }
-/* From 801px everything fits on one row with at least 16px between items
-   (the row needs 800.1px with the web fonts, 790.8px with the fallbacks):
+/* From 790px everything fits on one row with at least 16px between items
+   (the row needs 789.1px with the web fonts, 779.8px with the fallbacks):
    menu button, logo, then phone and booking on the right. */
-@media (min-width: 801px) and (max-width: 1159px) {
+@media (min-width: 790px) and (max-width: 1159px) {
   .js .nav { flex-wrap: nowrap; gap: 16px; }
   .js .nav__actions { flex-basis: auto; flex-wrap: nowrap; gap: 8px 28px; }
 }

@@ -85,9 +85,9 @@ function check(label, ok, detail) {
   });
 
   // Header rows below the menu breakpoint: two rows (menu button and logo,
-  // then phone and booking) up to 800px, one row from 801 to 1159px with at
+  // then phone and booking) up to 789px, one row from 790 to 1159px with at
   // least 16px between items, in the order menu, logo, phone, booking.
-  for (const [width, oneRow] of [[375, false], [768, false], [800, false], [801, true], [1024, true], [1159, true]]) {
+  for (const [width, oneRow] of [[375, false], [768, false], [789, false], [790, true], [1024, true], [1159, true]]) {
     const pg = await browser.newPage({ viewport: { width, height: 800 } });
     await pg.goto(BASE, { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);
@@ -95,11 +95,15 @@ function check(label, ok, detail) {
       const items = ['.menu-btn', '.logo', '.nav__phone', '.nav__actions [data-book]'].map((s) => document.querySelector(s).getBoundingClientRect());
       const cy = (r) => (r.top + r.bottom) / 2;
       const header = document.querySelector('.masthead').getBoundingClientRect().height;
-      return { same: items.every((r) => Math.abs(cy(r) - cy(items[0])) < 6), gaps: items.slice(1).map((r, i) => Math.round(r.left - items[i].right)), header: Math.round(header),
+      const icon = document.querySelector('.menu-btn__icon').getBoundingClientRect().left;
+      const textEdge = document.querySelector('.hero__title').getBoundingClientRect().left;
+      return { iconOff: Math.round((icon - textEdge) * 10) / 10, btn: `${Math.round(items[0].width)}x${Math.round(items[0].height)}`,
+        same: items.every((r) => Math.abs(cy(r) - cy(items[0])) < 6), gaps: items.slice(1).map((r, i) => Math.round(r.left - items[i].right)), header: Math.round(header),
         twoRows: Math.abs(cy(items[0]) - cy(items[1])) < 6 && items[0].right <= items[1].left && items[2].top >= items[1].bottom && items[3].top >= items[1].bottom };
     });
     if (oneRow) check(`${width}px: menu, logo, phone and booking on one row, 16px or more apart`, h.same && h.gaps.every((g) => g >= 16), `gaps ${h.gaps.join(', ')}px, header ${h.header}px`);
     else check(`${width}px: menu button then logo on the first row, phone and booking below`, h.twoRows, `header ${h.header}px`);
+    check(`${width}px: menu icon lines up with the text edge below, button still 44x44`, Math.abs(h.iconOff) <= 0.5 && h.btn === '44x44', `icon ${h.iconOff}px from the text edge, button ${h.btn}`);
     if (width === 1024) {
       await pg.click('.menu-btn'); await pg.waitForTimeout(350);
       const panel = await pg.evaluate(() => { const r = document.getElementById('site-menu').getBoundingClientRect(); return { top: Math.round(r.top), width: Math.round(r.width), header: Math.round(document.querySelector('.masthead').getBoundingClientRect().bottom) }; });
@@ -110,7 +114,7 @@ function check(label, ok, detail) {
 
   // Keyboard focus follows the header on screen: left to right, then top
   // to bottom, at the two-row, one-row and desktop layouts
-  for (const width of [375, 801, 1024, 1280]) {
+  for (const width of [375, 790, 1024, 1280]) {
     const pg = await browser.newPage({ viewport: { width, height: 800 } });
     await pg.goto(BASE, { waitUntil: 'networkidle' });
     await pg.evaluate(() => document.fonts.ready);
