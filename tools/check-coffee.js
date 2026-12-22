@@ -61,6 +61,21 @@ function check(label, ok, detail) {
     })));
     check(`both photos load at ${width}px`, imgs.length === 2 && imgs.every((i) => i.ok), imgs.map((i) => `${i.file} shown ${i.shown}`).join(', '));
 
+    // Ticker: stacked and centered on phones, 2x2 from 640px, one row from
+    // 1100px; every item stays on one line
+    const tick = await page.evaluate(() => {
+      const ul = document.querySelector('.ticker__inner');
+      const rg = document.createRange();
+      const items = [...ul.children].map((li) => { rg.selectNodeContents(li); const b = rg.getBoundingClientRect(); return { lines: rg.getClientRects().length, left: b.left, right: b.right, top: Math.round(b.top) }; });
+      const box = ul.getBoundingClientRect(), mid = (box.left + box.right) / 2;
+      const rows = [...new Set(items.map((i) => i.top))].length;
+      const centered = items.every((i) => Math.abs((i.left + i.right) / 2 - mid) < 2);
+      return { rows, centered, oneLine: items.every((i) => i.lines === 1), cols: [...new Set(items.map((i) => Math.round(i.left)))].length };
+    });
+    const want = width < 640 ? 4 : width < 1100 ? 2 : 1;
+    check(`ticker at ${width}px: ${want === 4 ? 'stacked and centered' : want === 2 ? '2x2' : 'one row'}, each item on one line`,
+      tick.rows === want && tick.oneLine && (want !== 4 || tick.centered), `${tick.rows} row${tick.rows === 1 ? "" : "s"}${want === 4 ? (tick.centered ? ', centered' : ', not centered') : ''}`);
+
     // Product photos: each card shows its bag, 4:5, filling the card, with
     // alt text that names the coffee
     const bags = await page.evaluate(async () => {

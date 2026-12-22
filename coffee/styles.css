@@ -413,21 +413,77 @@ a:hover, button:hover { opacity: .8; }
 .slot img { object-fit: cover; }
 
 /* Ticker band */
-.ticker { background: var(--primary); color: var(--on-primary); padding: 16px var(--gutter); }
+/* Ticker: four short facts, separated by the wave mark from the bags.
+   Phones: stacked and centered in two pairs (when it ships, then what it
+   costs), with a wave between the pairs. 640px up: a 2x2 grid with a wave
+   between the columns. 1100px up: one centered row. */
+.ticker { background: var(--primary); color: var(--on-primary); padding: 20px var(--gutter); }
 .ticker__inner {
   max-width: var(--max);
   margin: 0 auto;
   display: flex;
-  flex-wrap: wrap;
-  gap: 4px 40px;
-  justify-content: space-between;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-align: center;
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 18px;
 }
+.ticker__inner li { position: relative; }
+.ticker__inner li::after,
+.ticker__inner li:nth-child(3)::before {
+  position: absolute;
+  width: 24px;
+  height: 14px;
+  background: var(--primary-on-dark);
+  -webkit-mask: var(--wave) center / contain no-repeat;
+  mask: var(--wave) center / contain no-repeat;
+}
+.ticker {
+  --wave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 14'%3E%3Cpath d='M1 2.5q2.75-2.5 5.5 0t5.5 0 5.5 0 5.5 0M1 7q2.75-2.5 5.5 0t5.5 0 5.5 0 5.5 0M1 11.5q2.75-2.5 5.5 0t5.5 0 5.5 0 5.5 0' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.ticker__inner li:nth-child(3) { margin-top: 30px; }
+.ticker__inner li:nth-child(3)::before {
+  content: '';
+  top: -24px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+@media (min-width: 640px) {
+  .ticker__inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 56px;
+    align-items: center;
+  }
+  .ticker__inner li:nth-child(3) { margin-top: 0; }
+  .ticker__inner li:nth-child(3)::before { content: none; }
+  .ticker__inner li:nth-child(odd)::after {
+    content: '';
+    top: 50%;
+    right: -40px;
+    transform: translateY(-50%);
+  }
+}
 @media (min-width: 768px) {
-  .ticker { padding: 18px 40px; }
+  .ticker { padding: 22px 40px; }
   .ticker__inner { font-size: 20px; }
+}
+@media (min-width: 1100px) {
+  .ticker__inner {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 56px;
+    white-space: nowrap;
+  }
+  .ticker__inner li:nth-child(2)::after {
+    content: '';
+    top: 50%;
+    right: -40px;
+    transform: translateY(-50%);
+  }
 }
 
 /* Sections */
