@@ -8,6 +8,33 @@ const SHOTS = path.join(__dirname, 'screenshots');
 // opts: { base, site, breakpoint, keep: [selectors shown beside the menu],
 //         opener: selector of the header button that opens the site's dialog,
 //         dialog: selector of that dialog, firstSection: a menu link's href }
+// Tabs from the top of the page through every control in the header and
+// reports their names in focus order, and whether that order runs left to
+// right within a row and top to bottom between rows. Items whose vertical
+// centers are within 10px count as one row.
+async function headerTabOrder(page) {
+  await page.evaluate(() => { document.activeElement.blur(); window.scrollTo({ top: 0, behavior: 'instant' }); });
+  const items = [];
+  for (let i = 0; i < 20; i++) {
+    await page.keyboard.press('Tab');
+    const item = await page.evaluate(() => {
+      const a = document.activeElement;
+      if (!a || !a.closest('.masthead')) return null;
+      const r = a.getBoundingClientRect();
+      const name = a.classList.contains('menu-btn') ? 'Menu' : a.textContent.trim().replace(/\s+/g, ' ');
+      return { name, left: r.left, right: r.right, cy: (r.top + r.bottom) / 2 };
+    });
+    if (!item) { if (items.length) break; else continue; }
+    items.push(item);
+  }
+  const inOrder = items.length > 0 && items.every((b, i) => {
+    if (i === 0) return true;
+    const a = items[i - 1];
+    return Math.abs(b.cy - a.cy) <= 10 ? b.left >= a.right - 1 : b.cy > a.cy;
+  });
+  return { names: items.map((it) => it.name), inOrder };
+}
+
 module.exports = async function checkMenu(browser, opts, check, watch) {
   const { base, site, breakpoint, keep, opener, dialog } = opts;
   const settle = (page) => page.waitForTimeout(350); // longer than the 200ms transition
@@ -61,20 +88,14 @@ module.exports = async function checkMenu(browser, opts, check, watch) {
   }, keep);
   check('375px: primary action stays visible in the header', beside.every((k) => k.ok), beside.map((k) => `"${k.text}"`).join(', '));
 
-  // Closed: Tab skips the hidden links; the button shows a focus ring
-  const closedOrder = [];
-  for (let i = 0; i < 2 + keep.length; i++) {
-    await page.keyboard.press('Tab');
-    closedOrder.push(await page.evaluate(() => {
-      const a = document.activeElement;
-      return a.classList.contains('menu-btn') ? 'Menu' : a.textContent.trim().replace(/\s+/g, ' ');
-    }));
-  }
+  // Closed: Tab follows the header on screen and skips the hidden links;
+  // the button shows a focus ring
+  const tabbed = await headerTabOrder(page);
   const menuText = await page.evaluate(() => [...document.querySelectorAll('#site-menu a')].map((a) => a.textContent.trim()));
-  check('closed: Tab order is logo, menu button, then the actions, skipping the hidden links',
-    closedOrder[1] === 'Menu' && !closedOrder.some((t) => menuText.includes(t)), closedOrder.join(' > '));
+  check('closed: Tab moves through the header left to right, top to bottom, skipping the hidden links',
+    tabbed.inOrder && tabbed.names.includes('Menu') && !tabbed.names.some((t) => menuText.includes(t)), tabbed.names.join(' > '));
   await page.focus('.menu-btn');
-  await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); // focus by keyboard for :focus-visible
+  await page.keyboard.press('Tab'); await page.keyboard.press('Shift+Tab'); // focus by keyboard for :focus-visible
   const ring = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('.menu-btn')); return `${s.outlineStyle} ${s.outlineWidth} ${s.outlineColor}`; });
   check('menu button shows a visible focus ring', /^solid [23]px/.test(ring), ring);
 
@@ -183,3 +204,5 @@ module.exports = async function checkMenu(browser, opts, check, watch) {
   check('without JavaScript: all links visible, no menu button', r.btn === 'none' && r.links === 4, `button display ${r.btn}, ${r.links} links visible`);
   await noJs.close();
 };
+
+module.exports.headerTabOrder = headerTabOrder;

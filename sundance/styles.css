@@ -245,8 +245,10 @@ a:hover, button:hover { opacity: .85; }
 }
 
 /* Collapsed nav, below 1160px, where the full nav no longer fits on one
-   line: logo and menu button on the first row, phone and booking on the
-   second, section links in a panel that drops down below the header. */
+   line: menu button and logo on the first row, phone and booking on the
+   second, section links in a panel that drops down below the header. The
+   menu button comes first in the HTML too, so Tab follows what is on
+   screen, left to right and top to bottom. */
 @media (max-width: 1159px) {
   .js .nav { gap: 8px; }
   .js .logo {
@@ -306,11 +308,10 @@ a:hover, button:hover { opacity: .85; }
 }
 /* From 801px everything fits on one row with at least 16px between items
    (the row needs 800.1px with the web fonts, 790.8px with the fallbacks):
-   logo, phone, booking, then the menu button at the end. */
+   menu button, logo, then phone and booking on the right. */
 @media (min-width: 801px) and (max-width: 1159px) {
   .js .nav { flex-wrap: nowrap; gap: 16px; }
   .js .nav__actions { flex-basis: auto; flex-wrap: nowrap; gap: 8px 28px; }
-  .js .menu-btn { order: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
   .nav__links,
