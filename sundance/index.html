@@ -13,6 +13,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&amp;family=Public+Sans:wght@400;500;600&amp;display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -24,14 +25,21 @@
     <a href="#top" class="logo">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true" focusable="false"><circle cx="13" cy="15" r="6" fill="#F2B33D"/><path d="M13 2v4M3.5 6.5l2.8 2.8M22.5 6.5l-2.8 2.8M1 15h4M21 15h4" stroke="#F2B33D" stroke-width="2.2" stroke-linecap="round"/><path d="M1 22h24" stroke="#F5F4F0" stroke-width="2.2" stroke-linecap="round"/></svg>
       Sundance Roofing Co.</a>
-    <ul class="nav__links">
-      <li><a href="#storm">Storm help</a></li>
-      <li><a href="#estimate">Estimate</a></li>
-      <li><a href="#insurance">Insurance</a></li>
-      <li><a href="#materials">Materials</a></li>
-      <li><a href="tel:8175550142" class="nav__phone">(817) 555-0142</a></li>
-      <li><button type="button" class="btn btn--accent btn--sm" data-book aria-haspopup="dialog">Book free inspection</button></li>
-    </ul>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+      <span class="menu-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <div class="nav__group">
+      <ul class="nav__links" id="site-menu">
+        <li><a href="#storm">Storm help</a></li>
+        <li><a href="#estimate">Estimate</a></li>
+        <li><a href="#insurance">Insurance</a></li>
+        <li><a href="#materials">Materials</a></li>
+      </ul>
+      <ul class="nav__actions">
+        <li><a href="tel:8175550142" class="nav__phone">(817) 555-0142</a></li>
+        <li><button type="button" class="btn btn--accent btn--sm" data-book aria-haspopup="dialog">Book free inspection</button></li>
+      </ul>
+    </div>
   </nav>
 </header>
 

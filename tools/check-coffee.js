@@ -1,9 +1,10 @@
 // Local checks for the Low Water Coffee concept site.
 // Usage: serve the repo root (npx serve -l 5173 .), then: node tools/check-coffee.js [baseUrl]
 // Takes screenshots, tests the subscription builder against hand-calculated
-// cases, drives the bag, drawer and newsletter with the keyboard only, and
-// reports console errors.
+// cases, drives the menu, bag, drawer and newsletter with the keyboard only,
+// and reports console errors.
 const { chromium } = require('playwright');
+const checkMenu = require('./check-menu');
 const fs = require('fs');
 const path = require('path');
 
@@ -62,6 +63,13 @@ function check(label, ok, detail) {
     await page.screenshot({ path: path.join(SHOTS, `coffee-${width}.png`), fullPage: true });
     await page.close();
   }
+
+  // Menu (collapsed below 640px)
+  await checkMenu(browser, {
+    base: BASE, site: 'coffee', breakpoint: 640,
+    keep: ['#bag-btn', '#bag-btn [data-bag-count]'],
+    opener: '#bag-btn', dialog: '#bag',
+  }, check, watch);
 
   // Hero photo ratio at the breakpoint edges
   for (const [width, ratio, beside] of [[375, 0.8, false], [599, 0.8, false], [600, 1.6, false], [768, 1.6, false], [1023, 1.6, false], [1024, 0.8, true], [1280, 0.8, true]]) {

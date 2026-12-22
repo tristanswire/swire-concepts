@@ -146,7 +146,7 @@ a:hover, button:hover { opacity: .85; }
 }
 
 /* Masthead and nav */
-.masthead { background: var(--dark); color: var(--dark-text); }
+.masthead { position: relative; background: var(--dark); color: var(--dark-text); }
 .nav {
   padding-block: 18px;
   display: flex;
@@ -170,26 +170,134 @@ a:hover, button:hover { opacity: .85; }
   line-height: 1.1;
 }
 .logo svg { flex: none; }
-.nav__links {
+/* The section links and the actions (phone, booking) sit in one row. */
+.nav__group,
+.nav__links,
+.nav__actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 20px;
+}
+.nav__group {
   font-size: 15px;
   font-weight: 500;
 }
-.nav__links a {
+.nav__group a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   text-decoration: none;
 }
-.nav__links .nav__phone { font-weight: 600; }
+.nav__actions .nav__phone { font-weight: 600; }
+
+/* Menu button: shown only below 1160px, and only once the head script has
+   added the js class, so without JavaScript every link stays in the header. */
+.menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--dark-text);
+}
+.menu-btn__icon {
+  position: relative;
+  width: 22px;
+  height: 16px;
+}
+.menu-btn__icon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.menu-btn__icon span:nth-child(1) { top: 0; }
+.menu-btn__icon span:nth-child(2) { top: 7px; }
+.menu-btn__icon span:nth-child(3) { top: 14px; }
+.menu-btn[aria-expanded="true"] .menu-btn__icon span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-btn__icon span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .menu-btn__icon span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
 @media (min-width: 768px) {
   .nav { padding-block: 22px; }
   .logo { font-size: 26px; }
-  .nav__links { gap: 8px 28px; }
+  .nav__group,
+  .nav__links,
+  .nav__actions { gap: 8px 28px; }
+}
+
+/* Collapsed nav, below 1160px, where the full nav no longer fits on one
+   line: logo and menu button on the first row, phone and booking on the
+   second, section links in a panel that drops down below the header. */
+@media (max-width: 1159px) {
+  .js .nav { gap: 8px; }
+  .js .logo {
+    margin-right: auto;
+    white-space: nowrap;
+    /* Scales down below 375px so the menu button stays beside the logo. */
+    font-size: min(22px, calc((100vw - 130px) / 11.1));
+  }
+  .js .menu-btn { display: inline-flex; }
+  .js .nav__group { display: contents; }
+  .js .nav__actions { flex-basis: 100%; gap: 4px 20px; }
+
+  .js .nav__links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: block;
+    max-height: var(--menu-max-height, none);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px var(--gutter) 24px;
+    background: var(--dark);
+    border-top: 1px solid var(--dark-line);
+    /* Dims the page below the open panel; the clip keeps the header clear. */
+    box-shadow: 0 0 0 100vmax rgba(14, 16, 19, .6);
+    clip-path: inset(0 -100vmax -100vmax -100vmax);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .js.menu-open .nav__links {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .js .nav__links a {
+    display: flex;
+    min-height: 60px;
+    border-bottom: 1px solid var(--dark-line);
+    font-family: var(--font-display-wide);
+    font-stretch: 80%;
+    font-weight: 800;
+    font-size: 26px;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    line-height: 1.1;
+  }
+  html.menu-open { overflow: hidden; }
+}
+@media (max-width: 1159px) and (min-width: 768px) {
+  .js .logo { font-size: 26px; }
+  .js .nav__links a { font-size: 30px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__links,
+  .menu-btn__icon span { transition: none !important; }
 }
 
 /* Hero */

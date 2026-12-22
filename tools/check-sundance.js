@@ -1,8 +1,10 @@
 // Local checks for the Sundance concept site.
 // Usage: serve the repo root (npx serve -l 5173 .), then: node tools/check-sundance.js [baseUrl]
 // Takes screenshots, tests the estimator against hand-calculated cases,
-// drives the booking dialog with the keyboard only, and reports console errors.
+// drives the menu and the booking dialog with the keyboard only, and
+// reports console errors.
 const { chromium } = require('playwright');
+const checkMenu = require('./check-menu');
 const path = require('path');
 
 const BASE = process.argv[2] || 'http://localhost:5173/sundance/';
@@ -72,6 +74,16 @@ function check(label, ok, detail) {
       Math.abs(r - ratio) < 0.02 && m.beside === beside, `${Math.round(m.w)}x${Math.round(m.h)}, ${m.file}`);
     await pg.close();
   }
+
+  // Menu (collapsed below 1160px)
+  await checkMenu(browser, {
+    base: BASE, site: 'sundance', breakpoint: 1160,
+    keep: ['.nav__phone', '.nav__actions [data-book]'],
+    opener: '.nav__actions [data-book]', dialog: '#book-dialog',
+  }, check, (pg, tag) => {
+    pg.on('console', (m) => { if (m.type() === 'error') errors.push(`[${tag}] ${m.text()}`); });
+    pg.on('pageerror', (e) => errors.push(`[${tag}] ${e.message}`));
+  });
 
   // No WebP may be larger than its JPG
   const fs = require('fs');

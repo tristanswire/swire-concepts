@@ -13,6 +13,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:wght@400;500;600&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&amp;family=DM+Sans:wght@400;500;600&amp;display=swap"></noscript>
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
 <script src="main.js" defer></script>
 </head>
 <body>
@@ -22,18 +23,21 @@
 <header class="masthead">
   <nav class="nav container" aria-label="Primary">
     <a href="#top" class="logo"><span class="logo__name">Low Water</span><span class="logo__sub">Coffee Roasters</span></a>
-    <ul class="nav__links">
-      <li><a href="#shop">Shop</a></li>
-      <li><a href="#subscribe">Subscribe</a></li>
-      <li><a href="#cafe">Café</a></li>
-      <li><a href="#story">Our story</a></li>
-      <li>
-        <button type="button" class="bag-btn" id="bag-btn" aria-haspopup="dialog" aria-label="Bag, 0 items">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5h11l-1 9h-9z M5.5 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
-          Bag <span class="bag-btn__count" data-bag-count>0</span>
-        </button>
-      </li>
-    </ul>
+    <button type="button" class="menu-btn" aria-expanded="false" aria-controls="site-menu" aria-label="Menu">
+      <span class="menu-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+    </button>
+    <div class="nav__group">
+      <ul class="nav__links" id="site-menu">
+        <li><a href="#shop">Shop</a></li>
+        <li><a href="#subscribe">Subscribe</a></li>
+        <li><a href="#cafe">Café</a></li>
+        <li><a href="#story">Our story</a></li>
+      </ul>
+      <button type="button" class="bag-btn" id="bag-btn" aria-haspopup="dialog" aria-label="Bag, 0 items">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2.5 5h11l-1 9h-9z M5.5 5V3.5a2.5 2.5 0 0 1 5 0V5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+        <span class="bag-btn__label">Bag</span> <span class="bag-btn__count" data-bag-count>0</span>
+      </button>
+    </div>
   </nav>
 </header>
 

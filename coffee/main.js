@@ -1,5 +1,5 @@
-/* Low Water Coffee Roasters concept site: bag, subscription builder and
-   newsletter form. Nothing is sent anywhere. */
+/* Low Water Coffee Roasters concept site: menu, bag, subscription builder
+   and newsletter form. Nothing is sent anywhere. */
 (function () {
   'use strict';
 
@@ -27,6 +27,77 @@
 
   // Exposed for testing in the browser console.
   window.lowWaterSubscription = subscription;
+
+  /* Menu
+     Below 640px the section links collapse into a panel behind the menu
+     button (see styles.css). While it is open the page does not scroll and
+     Tab cycles through the button and the menu links only. */
+  var menuBtn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('site-menu');
+  var masthead = document.querySelector('.masthead');
+  var wide = window.matchMedia('(min-width: 640px)');
+  var menuLinks = menu ? [].slice.call(menu.querySelectorAll('a')) : [];
+
+  function menuIsOpen() {
+    return !!menuBtn && menuBtn.getAttribute('aria-expanded') === 'true';
+  }
+
+  function setMenu(open) {
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    if (open) {
+      // Keep every link reachable on short screens: the panel scrolls
+      // inside the space left below the header.
+      var room = window.innerHeight - masthead.getBoundingClientRect().bottom;
+      document.documentElement.style.setProperty('--menu-max-height', Math.max(room, 200) + 'px');
+    }
+    document.documentElement.classList.toggle('menu-open', open);
+  }
+
+  // Closes the menu if it is open. Focus goes back to the button only when
+  // asked (Escape); a link click or an outside click leaves it alone.
+  function closeMenu(returnFocus) {
+    if (!menuIsOpen()) return;
+    setMenu(false);
+    if (returnFocus) menuBtn.focus();
+  }
+
+  if (menuBtn && menu) {
+    menuBtn.addEventListener('click', function () {
+      setMenu(!menuIsOpen());
+    });
+
+    // The link's own navigation then scrolls to the section (smoothly,
+    // unless reduced motion is on).
+    menuLinks.forEach(function (link) {
+      link.addEventListener('click', function () { closeMenu(false); });
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (!menuIsOpen()) return;
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        closeMenu(true);
+      } else if (event.key === 'Tab') {
+        var items = [menuBtn].concat(menuLinks);
+        var index = items.indexOf(document.activeElement);
+        var next = index === -1 ? 0 : (index + (event.shiftKey ? -1 : 1) + items.length) % items.length;
+        event.preventDefault();
+        items[next].focus();
+      }
+    });
+
+    // Pointer down in the capture phase: the menu closes before whatever
+    // was pressed (such as the Bag button) reacts, and taps on plain page areas
+    // count on iOS too, where they send no click to the document.
+    document.addEventListener('pointerdown', function (event) {
+      if (menuIsOpen() && !menu.contains(event.target) && !menuBtn.contains(event.target)) closeMenu(false);
+    }, true);
+
+    var onWide = function (event) { if (event.matches) closeMenu(false); };
+    if (wide.addEventListener) wide.addEventListener('change', onWide);
+    else wide.addListener(onWide);
+  }
 
   /* Bag */
   var bag = {}; // id -> quantity
@@ -97,6 +168,7 @@
   var opener = null;
   if (drawer && typeof drawer.showModal === 'function') {
     bagBtn.addEventListener('click', function () {
+      closeMenu(false);
       opener = bagBtn;
       checkoutNote.textContent = '';
       renderBag();

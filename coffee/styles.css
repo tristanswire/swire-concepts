@@ -171,6 +171,7 @@ a:hover, button:hover { opacity: .8; }
 }
 
 /* Nav */
+.masthead { position: relative; }
 .nav {
   padding-block: 18px;
   display: flex;
@@ -196,11 +197,15 @@ a:hover, button:hover { opacity: .8; }
   text-transform: uppercase;
   color: var(--primary);
 }
+/* The section links and the Bag button sit in one row. */
+.nav__group,
 .nav__links {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 20px;
+}
+.nav__group {
   font-size: 15px;
   font-weight: 500;
 }
@@ -234,9 +239,116 @@ a:hover, button:hover { opacity: .8; }
   font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
+
+/* Menu button: shown only below 640px, and only once the head script has
+   added the js class, so without JavaScript every link stays in the header. */
+.menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--ink);
+}
+.menu-btn__icon {
+  position: relative;
+  width: 18px;
+  height: 14px;
+}
+.menu-btn__icon span {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 1px;
+  background: currentColor;
+  transition: transform .2s ease, opacity .2s ease;
+}
+.menu-btn__icon span:nth-child(1) { top: 0; }
+.menu-btn__icon span:nth-child(2) { top: 6px; }
+.menu-btn__icon span:nth-child(3) { top: 12px; }
+.menu-btn[aria-expanded="true"] .menu-btn__icon span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] .menu-btn__icon span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] .menu-btn__icon span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
 @media (min-width: 768px) {
   .nav { padding-block: 24px; }
+  .nav__group,
   .nav__links { gap: 8px 28px; }
+}
+
+/* Collapsed nav, below 640px, where the full nav no longer fits on one
+   line: logo, menu button and Bag in one row, section links in a panel
+   that drops down below the header. */
+@media (max-width: 639px) {
+  .js .nav { flex-wrap: nowrap; gap: 8px; }
+  .js .logo { margin-right: auto; }
+  .js .menu-btn { display: inline-flex; }
+  .js .nav__group { display: contents; }
+
+  .js .nav__links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    display: block;
+    max-height: var(--menu-max-height, none);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px var(--gutter) 24px;
+    background: var(--bg);
+    border-top: 1px solid var(--line);
+    /* Dims the page below the open panel; the clip keeps the header clear. */
+    box-shadow: 0 0 0 100vmax rgba(26, 27, 46, .45);
+    clip-path: inset(0 -100vmax -100vmax -100vmax);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity .2s ease, transform .2s ease, visibility 0s linear .2s;
+  }
+  .js.menu-open .nav__links {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+  }
+  .js .nav__links a {
+    display: flex;
+    min-height: 60px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 28px;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  html.menu-open { overflow: hidden; }
+}
+/* Narrow phones: a slimmer Bag button, then icon and count only. The
+   button's accessible name stays "Bag, N items". */
+@media (max-width: 374px) {
+  .js .bag-btn { padding-inline: 12px; }
+}
+@media (max-width: 359px) {
+  .js .bag-btn__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav__links,
+  .menu-btn__icon span { transition: none !important; }
 }
 
 /* Hero */

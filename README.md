@@ -26,6 +26,8 @@ Each site has a check script (screenshots, its interactions driven by keyboard, 
 cd tools && npm install && cd .. && node tools/check-sundance.js && node tools/check-coffee.js
 ```
 
+Both sites collapse the section links behind a menu button where the full nav no longer fits on one line: below 1160px on Sundance and below 640px on Low Water. The booking and phone actions (Sundance) and the Bag button (Low Water) stay in the header. A one-line script in each page head adds a `js` class, so without JavaScript the links stay in the header. Both check scripts run the shared menu checks in `tools/check-menu.js`, which also save `tools/screenshots/<site>-375-menu.png`.
+
 Photos are cropped and encoded with `python3 tools/process-photos.py <site>`; see the script's header for details.
 
 ## Deploy
