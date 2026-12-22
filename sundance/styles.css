@@ -24,6 +24,15 @@
   font-weight: 400 500;
   size-adjust: 104%;
 }
+/* The hero proof line sets words that run 1.7% wider in Public Sans than
+   in scaled Arial, enough to change where its three items wrap near 760px
+   and 800px. This face is sized for that line only. */
+@font-face {
+  font-family: 'Public Sans Fallback Proof';
+  src: local('Arial'), local('ArialMT'), local('Liberation Sans'), local('LiberationSans-Regular'), local('Helvetica');
+  font-weight: 400 500;
+  size-adjust: 105.7%;
+}
 @font-face {
   font-family: 'Public Sans Fallback';
   src: local('Arial Bold'), local('Arial-BoldMT'), local('Liberation Sans Bold'), local('LiberationSans-Bold'), local('Helvetica Bold');
@@ -295,6 +304,14 @@ a:hover, button:hover { opacity: .85; }
   .js .logo { font-size: 26px; }
   .js .nav__links a { font-size: 30px; }
 }
+/* From 801px everything fits on one row with at least 16px between items
+   (the row needs 800.1px with the web fonts, 790.8px with the fallbacks):
+   logo, phone, booking, then the menu button at the end. */
+@media (min-width: 801px) and (max-width: 1159px) {
+  .js .nav { flex-wrap: nowrap; gap: 16px; }
+  .js .nav__actions { flex-basis: auto; flex-wrap: nowrap; gap: 8px 28px; }
+  .js .menu-btn { order: 1; }
+}
 @media (prefers-reduced-motion: reduce) {
   .nav__links,
   .menu-btn__icon span { transition: none !important; }
@@ -357,6 +374,7 @@ a:hover, button:hover { opacity: .85; }
   flex-wrap: wrap;
   gap: 10px 28px;
   margin-top: 40px;
+  font-family: 'Public Sans', 'Public Sans Fallback Proof', system-ui, sans-serif;
   font-size: 14px;
   color: var(--dark-muted);
 }

@@ -27,7 +27,7 @@ function check(label, ok, detail) {
   const errors = [];
 
   // Screenshots and layout checks at three widths
-  for (const width of [375, 768, 1280]) {
+  for (const width of [375, 768, 1024, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, deviceScaleFactor: width === 768 ? 1 : 2 });
     page.on('console', (m) => { if (m.type() === 'error') errors.push(`[${width}] ${m.text()}`); });
     page.on('pageerror', (e) => errors.push(`[${width}] ${e.message}`));
@@ -53,8 +53,7 @@ function check(label, ok, detail) {
       file: i.currentSrc.split('/').pop(), ok: i.complete && i.naturalWidth > 0, shown: Math.round(i.getBoundingClientRect().width) + 'x' + Math.round(i.getBoundingClientRect().height),
     })));
     check(`all 4 photos load at ${width}px`, imgs.length === 4 && imgs.every((i) => i.ok), imgs.map((i) => `${i.file} shown ${i.shown}`).join(', '));
-    if (width !== 768) await page.screenshot({ path: path.join(SHOTS, `sundance-${width}.png`), fullPage: true });
-    else await page.screenshot({ path: path.join(SHOTS, `sundance-768.png`), fullPage: true });
+    await page.screenshot({ path: path.join(SHOTS, `sundance-${width}.png`), fullPage: true });
     await page.close();
   }
 
@@ -84,6 +83,30 @@ function check(label, ok, detail) {
     pg.on('console', (m) => { if (m.type() === 'error') errors.push(`[${tag}] ${m.text()}`); });
     pg.on('pageerror', (e) => errors.push(`[${tag}] ${e.message}`));
   });
+
+  // Header rows below the menu breakpoint: two rows (logo and menu button,
+  // then phone and booking) up to 800px, one row from 801 to 1159px with at
+  // least 16px between items, in the order logo, phone, booking, menu.
+  for (const [width, oneRow] of [[375, false], [768, false], [800, false], [801, true], [1024, true], [1159, true]]) {
+    const pg = await browser.newPage({ viewport: { width, height: 800 } });
+    await pg.goto(BASE, { waitUntil: 'networkidle' });
+    await pg.evaluate(() => document.fonts.ready);
+    const h = await pg.evaluate(() => {
+      const items = ['.logo', '.nav__phone', '.nav__actions [data-book]', '.menu-btn'].map((s) => document.querySelector(s).getBoundingClientRect());
+      const cy = (r) => (r.top + r.bottom) / 2;
+      const header = document.querySelector('.masthead').getBoundingClientRect().height;
+      return { same: items.every((r) => Math.abs(cy(r) - cy(items[0])) < 6), gaps: items.slice(1).map((r, i) => Math.round(r.left - items[i].right)), header: Math.round(header),
+        twoRows: Math.abs(cy(items[0]) - cy(items[3])) < 6 && items[1].top >= items[0].bottom && items[2].top >= items[0].bottom };
+    });
+    if (oneRow) check(`${width}px: logo, phone, booking and menu on one row, 16px or more apart`, h.same && h.gaps.every((g) => g >= 16), `gaps ${h.gaps.join(', ')}px, header ${h.header}px`);
+    else check(`${width}px: logo and menu on the first row, phone and booking below`, h.twoRows, `header ${h.header}px`);
+    if (width === 1024) {
+      await pg.click('.menu-btn'); await pg.waitForTimeout(350);
+      const panel = await pg.evaluate(() => { const r = document.getElementById('site-menu').getBoundingClientRect(); return { top: Math.round(r.top), width: Math.round(r.width), header: Math.round(document.querySelector('.masthead').getBoundingClientRect().bottom) }; });
+      check('1024px: the open menu drops down full width below the one-row header', panel.top === panel.header && panel.width === 1024, `top ${panel.top}, header ends ${panel.header}`);
+    }
+    await pg.close();
+  }
 
   // No WebP may be larger than its JPG
   const fs = require('fs');

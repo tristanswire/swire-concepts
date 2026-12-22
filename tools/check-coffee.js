@@ -170,9 +170,17 @@ function check(label, ok, detail) {
   await page.keyboard.press('Enter');
   check('Check out shows the concept message', (await page.textContent('#checkout-note')) === CONCEPT_ORDER);
   await page.waitForTimeout(400); // let the drawer's opening fade finish
+  // The page scrolls smoothly, so earlier focus moves can leave it mid-scroll.
+  // Jump to the top without animation so the screenshots match between runs.
+  const toTop = () => page.evaluate(() => new Promise((resolve) => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    requestAnimationFrame(() => requestAnimationFrame(resolve));
+  }));
+  await toTop();
   await page.screenshot({ path: path.join(SHOTS, 'coffee-drawer-1280.png') });
   await page.setViewportSize({ width: 375, height: 760 });
   await page.waitForTimeout(400);
+  await toTop();
   await page.screenshot({ path: path.join(SHOTS, 'coffee-drawer-375.png') });
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.keyboard.press('Escape');
