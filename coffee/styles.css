@@ -55,13 +55,10 @@
   --dark-muted: #B4B5C8;
   --dark-line: #34364F;
   --chip-off: #6C6E88;
-  --label: #FFFDF8;
-  --label-ink: #1A1B2E;
-  --label-accent: #3D4FB8;
   --footer: #1A1B2E;
-  --tint-1: #E9D9B6;
-  --tint-2: #AEB8EE;
-  --tint-3: #F1B98A;
+  --tint-1: #ECDBBD;
+  --tint-2: #B3BFF1;
+  --tint-3: #F6C094;
 
   /* Type */
   --font-body: 'DM Sans', 'DM Sans Fallback', system-ui, sans-serif;
@@ -484,40 +481,20 @@ a:hover, button:hover { opacity: .8; }
   .products { gap: 24px; }
 }
 .product { display: flex; flex-direction: column; gap: 18px; }
+/* Product photos. The tint matches each photo's background and shows
+   while the photo loads. */
 .product__art {
   aspect-ratio: 4 / 5;
   background: var(--tint);
   border-radius: var(--radius);
-  display: flex;
-  align-items: flex-end;
-  padding: 24px;
+  overflow: hidden;
 }
-@media (min-width: 768px) {
-  .product__art { padding: 28px; }
-}
-.label {
+.product__art img {
+  display: block;
   width: 100%;
-  padding: 22px 20px;
-  border-radius: var(--radius);
-  background: var(--label);
-  color: var(--label-ink);
+  height: 100%;
+  object-fit: cover;
 }
-.label__kind {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--label-accent);
-}
-.label__name {
-  margin-top: 6px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 40px;
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-}
-.label__origin { margin-top: 10px; font-size: 13px; opacity: 0.8; }
 .product__row {
   display: flex;
   justify-content: space-between;

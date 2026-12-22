@@ -3,7 +3,7 @@
 Usage:
   1. Put the original downloads in <site>/images/src/:
        sundance: hero.jpg, architectural.jpg, class4.jpg, metal.jpg
-       coffee:   hero.jpg, cafe.jpg
+       coffee:   hero.jpg, cafe.jpg, crossing.png, clearfork.png, slowwater.png
   2. Run from the repo root. The site name comes first and defaults to
      sundance when left out:
        python3 tools/process-photos.py                    (every sundance output)
@@ -46,6 +46,11 @@ SITES = {
         "hero-wide": dict(src="hero", ratio=(16, 10), widths=[760, 1200, 1900], focus=(0.5, 0.41), zoom=1),
         # Cafe: 5:4 beside the cafe text, or full width below 1024px.
         "cafe": dict(src="cafe", ratio=(5, 4), widths=[480, 800, 1200, 1600], focus=(0.5, 0.58), zoom=0.9),
+        # Product cards: 4:5, 280 to 560px wide (one column up to 663px,
+        # then two, then three from 1028px). The originals are 1122px wide.
+        "crossing": dict(src="crossing", ratio=(4, 5), widths=[400, 800, 1120], focus=(0.5, 0.5), zoom=1),
+        "clearfork": dict(src="clearfork", ratio=(4, 5), widths=[400, 800, 1120], focus=(0.5, 0.5), zoom=1),
+        "slowwater": dict(src="slowwater", ratio=(4, 5), widths=[400, 800, 1120], focus=(0.5, 0.5), zoom=1),
     },
 }
 

@@ -60,6 +60,26 @@ function check(label, ok, detail) {
       file: i.currentSrc.split('/').pop(), ok: i.complete && i.naturalWidth > 0, shown: Math.round(i.getBoundingClientRect().width) + 'x' + Math.round(i.getBoundingClientRect().height),
     })));
     check(`both photos load at ${width}px`, imgs.length === 2 && imgs.every((i) => i.ok), imgs.map((i) => `${i.file} shown ${i.shown}`).join(', '));
+
+    // Product photos: each card shows its bag, 4:5, filling the card, with
+    // alt text that names the coffee
+    const bags = await page.evaluate(async () => {
+      const out = [];
+      for (const li of document.querySelectorAll('.product')) {
+        const img = li.querySelector('.product__art img');
+        if (!img) { out.push({ ok: false, file: 'no img' }); continue; }
+        img.scrollIntoView({ block: 'center', behavior: 'instant' });
+        await img.decode().catch(() => {});
+        const r = img.getBoundingClientRect(), box = img.closest('.product__art').getBoundingClientRect();
+        const name = li.querySelector('.product__name').textContent.trim();
+        out.push({ file: img.currentSrc.split('/').pop(), shown: `${Math.round(r.width)}x${Math.round(r.height)}`,
+          ok: img.complete && img.naturalWidth > 0 && Math.abs(r.width / r.height - 0.8) < 0.01
+            && Math.abs(r.width - box.width) < 1 && Math.abs(r.height - box.height) < 1 && img.alt.includes(name) });
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return out;
+    });
+    check(`all three product photos load at ${width}px, 4:5 and filling the card, alt names the coffee`, bags.length === 3 && bags.every((b) => b.ok), bags.map((b) => `${b.file} ${b.shown}`).join(', '));
     await page.screenshot({ path: path.join(SHOTS, `coffee-${width}.png`), fullPage: true });
     await page.close();
   }
